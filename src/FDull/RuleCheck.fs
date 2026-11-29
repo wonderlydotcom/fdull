@@ -216,7 +216,8 @@ module RuleCheck =
             && suppressesIncompleteMatch (text.Substring 7))
         |> List.map (fun (index, line) -> index + 1, line.Trim())
 
-    let private checker = lazy (FSharpChecker.Create(keepAssemblyContents = true))
+    let private checker =
+        lazy (FSharpChecker.Create(keepAssemblyContents = true, useTransparentCompiler = true))
 
     /// Type-check the evaluated project and apply `rules` to `selected`. Every expected failure is an
     /// Incomplete outcome; `run` reports an exception from the compiler or analyzer the same way.

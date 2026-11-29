@@ -141,7 +141,7 @@
       "File": "src/FDull/SafetyEngine.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:c92d55db0b1eacd4cfb95f3139e74817bc986f100bd3c545079ac45e6746c160"
+      "Digest": "sha256:6072b1b6bfa5fdea41ae32704e1ecc545aa4614775dfe9c9589f5d812d611d4c"
     },
     {
       "File": "src/FDull/WorkspaceGenerated.fs",
@@ -165,7 +165,7 @@
       "File": "src/FDull/WorkspaceEngine.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:dcaedd253598c513f010bff01074f1ed08965b92cebe8b4f6643a78d5190b4c0"
+      "Digest": "sha256:165502e559fa05e4432844ccff946716c4fca43481e0932946faea073e31579a"
     },
     {
       "File": "src/FDull/WorkspaceCache.fs",
@@ -183,7 +183,7 @@
       "File": "src/FDull/RuleCheck.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:0fbfc3ad9f392ca0940b104a13f9465df2f722d68e67cc5f82e433ad827403cf"
+      "Digest": "sha256:7b2205dc9fe608dbd9595208e6219d3335e2531c937ed1a91164972cfcad63d2"
     },
     {
       "File": "src/FDull/Safety.fs",

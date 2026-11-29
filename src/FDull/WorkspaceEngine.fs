@@ -115,7 +115,8 @@ module WorkspaceProtocol =
             Ok()
 
 module WorkspaceEngine =
-    let private checker = lazy (FSharpChecker.Create(keepAssemblyContents = true))
+    let private checker =
+        lazy (FSharpChecker.Create(keepAssemblyContents = true, useTransparentCompiler = true))
 
     /// Compile the exact source/reference invocation into a private temporary
     /// output. ParseAndCheckProject does not report every compiler diagnostic.
