@@ -207,7 +207,7 @@
       "File": "src/FDull.Tool/Program.fs",
       "Project": "src/FDull.Tool/FDull.Tool.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:c797f97ea3239066a50cf9a3789324e1d0abb6e6f23ffefa85dd6ded59db981c"
+      "Digest": "sha256:1acec28543f5abfe14405821cbfa3631e8806624f7a439699091dcfe2fffca3f"
     },
     {
       "File": "src/FDull.Worker/Program.fs",
@@ -325,7 +325,7 @@
     },
     {
       "File": "Directory.Build.props",
-      "Digest": "sha256:620df66c5b98e50cc2be6b9401bf69396c1474af3594e1eaddc63739f73e2c15"
+      "Digest": "sha256:2450b72e2336b0a5ba757f805b47af5802702c04ce79f26b463cc89da1bb79f2"
     },
     {
       "File": "Directory.Build.targets",
