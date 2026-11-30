@@ -21,6 +21,8 @@ type WorkspaceRequest =
         Policy: SafetyInput
         /// Digest of the policy slice the project's analysis can observe; reports carry it as `Policy`.
         PolicySlice: string
+        /// Check with the compiler service's transparent compiler in place of its background compiler.
+        TransparentCompiler: bool
     }
 
 type WorkspaceProjectReport =
@@ -115,8 +117,20 @@ module WorkspaceProtocol =
             Ok()
 
 module WorkspaceEngine =
+    /// The compiler service a request asks for: the background compiler, or the transparent compiler
+    /// when the request opts in. A process creates only the ones it uses.
     let private checker =
-        lazy (FSharpChecker.Create(keepAssemblyContents = true, useTransparentCompiler = true))
+        let create transparent =
+            lazy (FSharpChecker.Create(keepAssemblyContents = true, useTransparentCompiler = transparent))
+
+        let background = create false
+        let transparent = create true
+
+        fun (request: WorkspaceRequest) ->
+            if request.TransparentCompiler then
+                transparent.Value
+            else
+                background.Value
 
     /// Compile the exact source/reference invocation into a private temporary
     /// output. ParseAndCheckProject does not report every compiler diagnostic.
@@ -183,7 +197,7 @@ module WorkspaceEngine =
                 let command = [ "fsc.exe" ] @ arguments @ manifest @ files |> List.toArray
 
                 let diagnostics, failure =
-                    checker.Value.Compile command
+                    (checker request).Compile command
                     |> fun work -> Async.RunSynchronously(work, budget.RemainingMilliseconds)
 
                 diagnostics, failure, File.Exists destination
@@ -402,13 +416,13 @@ module WorkspaceEngine =
             let files = request.Sources |> List.map _.Path
 
             let options =
-                checker.Value.GetProjectOptionsFromCommandLineArgs(request.Project, List.toArray request.Arguments)
+                (checker request).GetProjectOptionsFromCommandLineArgs(request.Project, List.toArray request.Arguments)
 
             let options =
                 { options with
                     SourceFiles = List.toArray files }
 
-            let parsing, errors = checker.Value.GetParsingOptionsFromProjectOptions options
+            let parsing, errors = (checker request).GetParsingOptionsFromProjectOptions options
 
             if not errors.IsEmpty then
                 invalidOp "Incomplete project compiler options."
@@ -421,7 +435,7 @@ module WorkspaceEngine =
                     let source = File.ReadAllText file
 
                     let parsed =
-                        checker.Value.ParseFile(file, SourceText.ofString source, parsing)
+                        (checker request).ParseFile(file, SourceText.ofString source, parsing)
                         |> fun work -> Async.RunSynchronously(work, budget.RemainingMilliseconds)
 
                     let inspect =
@@ -432,7 +446,7 @@ module WorkspaceEngine =
                 |> Map.ofList
 
             let result =
-                checker.Value.ParseAndCheckProject options
+                (checker request).ParseAndCheckProject options
                 |> fun work -> Async.RunSynchronously(work, budget.RemainingMilliseconds)
 
             let resolved, observed, explain =

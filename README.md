@@ -743,6 +743,7 @@ dotnet fdull lint . --format sarif
 dotnet fdull review .
 dotnet fdull review . --format json
 dotnet fdull verify . --jobs 4 --timings
+dotnet fdull lint . --transparent-compiler
 dotnet fdull cache clear .
 dotnet fdull coverage
 dotnet fdull policy-digest services/billing/fdull.json
@@ -761,6 +762,13 @@ from 256 to 16384; the default is 512. The worker's working-set limit is twice i
 heap. A worker that runs out of memory makes the check incomplete, never clean.
 Library callers set `WorkspaceOptions.MemoryMiB`; `Workspace.defaultOptions` holds
 the defaults.
+
+`--transparent-compiler` has each analysis worker check with the transparent
+compiler of FSharp.Compiler.Service in place of its background compiler. It is off
+by default: the compiler service marks that engine as experimental. Reports and
+exit codes are the same with either engine, and a worker spends less time checking
+with it. A cached result answers only for the engine that produced it. Library
+callers set `WorkspaceOptions.TransparentCompiler`.
 
 `verify` rebuilds each project after analyzing it, which changes the inputs of
 every project that references it. So a project starts only after every project it

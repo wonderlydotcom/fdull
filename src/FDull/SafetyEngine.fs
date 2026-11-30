@@ -9,8 +9,7 @@ open FSharp.Compiler.Text
 /// Shared analysis engine. Authoritative callers use Safety.check, which runs
 /// this engine in the bounded worker. Editor/unit-test callers cannot certify builds.
 module SafetyEngine =
-    let private checker =
-        lazy (FSharpChecker.Create(keepAssemblyContents = true, useTransparentCompiler = true))
+    let private checker = lazy (FSharpChecker.Create(keepAssemblyContents = true))
 
     let check references directory (output: string) files =
         let budget = SafetyBudget()
