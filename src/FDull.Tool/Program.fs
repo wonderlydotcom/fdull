@@ -38,7 +38,7 @@ module Program =
         Console.WriteLine "FDull — F# with fewer sharp edges."
 
         Console.WriteLine
-            "fdull defaults | init <root> [--scope <file>] | check <project.fsproj> --rules <ids> <file-or-directory>... [--format text|json] | lint <root> [--format text|json|sarif] [--jobs <1-64>] [--memory <256-16384>] [--no-cache] [--timings] [--manifest <file>] [--report <file>] | review <root> [--format text|json] [--jobs <1-64>] [--memory <256-16384>] [--no-cache] [--timings] [--manifest <file>] [--report <file>] | cache clear <root> | data-digest <assembly> | policy-digest <fdull.json> | verify <root> [--all | --since <commit>] [--jobs <1-64>] [--memory <256-16384>] [--cache | --no-cache] [--timings] | coverage"
+            "fdull defaults | init <root> [--scope <file>] | check <project.fsproj> --rules <ids> <file-or-directory>... [--format text|json] | lint <root> [--format text|json|sarif] [--jobs <1-64>] [--memory <256-16384>] [--no-cache] [--timings] [--transparent-compiler] [--manifest <file>] [--report <file>] | review <root> [--format text|json] [--jobs <1-64>] [--memory <256-16384>] [--no-cache] [--timings] [--transparent-compiler] [--manifest <file>] [--report <file>] | cache clear <root> | data-digest <assembly> | policy-digest <fdull.json> | verify <root> [--all | --since <commit>] [--jobs <1-64>] [--memory <256-16384>] [--cache | --no-cache] [--timings] [--transparent-compiler] | coverage"
 
         2
 
@@ -72,6 +72,8 @@ module Program =
             options formats (selected.Add("timings", "")) rest
         | "--no-cache" :: rest when not (selected.ContainsKey "no-cache") ->
             options formats (selected.Add("no-cache", "")) rest
+        | "--transparent-compiler" :: rest when not (selected.ContainsKey "transparent-compiler") ->
+            options formats (selected.Add("transparent-compiler", "")) rest
         | "--manifest" :: file :: rest when
             not (file.StartsWith("--", StringComparison.Ordinal))
             && not (selected.ContainsKey "manifest")
@@ -112,13 +114,16 @@ module Program =
             verificationOptions (Map.add "cache" "" selected) selection rest
         | "--no-cache" :: rest when not (Map.containsKey "cache" selected || Map.containsKey "no-cache" selected) ->
             verificationOptions (Map.add "no-cache" "" selected) selection rest
+        | "--transparent-compiler" :: rest when not (Map.containsKey "transparent-compiler" selected) ->
+            verificationOptions (Map.add "transparent-compiler" "" selected) selection rest
         | _ -> None
 
     /// `lint` and `review` use the result cache unless `--no-cache` is given.
     let private workspaceOptions (selected: Map<string, string>) : WorkspaceOptions =
         { Jobs = jobs selected
           Cache = not (selected.ContainsKey "no-cache")
-          MemoryMiB = memory selected }
+          MemoryMiB = memory selected
+          TransparentCompiler = selected.ContainsKey "transparent-compiler" }
 
     /// `--manifest <file>` checks a Bazel workspace from the manifest its build wrote. The library then
     /// never uses the result cache, so `--no-cache` changes nothing.
@@ -178,7 +183,8 @@ module Program =
     let private repositoryOptions (selected: Map<string, string>) : WorkspaceOptions =
         { Jobs = jobs selected
           Cache = selected.ContainsKey "cache"
-          MemoryMiB = memory selected }
+          MemoryMiB = memory selected
+          TransparentCompiler = selected.ContainsKey "transparent-compiler" }
 
     /// Timings go to stderr so stdout and exit codes stay identical with or without them.
     /// `describe` gives one line per project and a prefix for the summary line.
@@ -452,7 +458,7 @@ module Program =
         try
             match Array.toList arguments with
             | [ "--version" ] ->
-                Console.WriteLine "0.3.0-preview.4"
+                Console.WriteLine "0.3.0-preview.5"
                 0
             | [ "defaults" ] ->
                 Project.defaults () |> Console.Write

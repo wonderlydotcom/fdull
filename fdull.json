@@ -69,7 +69,7 @@
       "File": "tests/FDull.Tests/RepositoryTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:a6584fac550c480d0a055892bf461a77d06b3d4966532e990a0222dda83c2ebb"
+      "Digest": "sha256:4deab9962a0c0f032872d60b3c0b5a1fa0f38975eec40eef76276c6fdf8652ea"
     },
     {
       "File": "src/FDull/External.fs",
@@ -165,7 +165,7 @@
       "File": "src/FDull/WorkspaceEngine.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:dcaedd253598c513f010bff01074f1ed08965b92cebe8b4f6643a78d5190b4c0"
+      "Digest": "sha256:4b7c27b97bf845e3175ec10e8efa589a92d59ef086a16a3c17d07cd63e716d0f"
     },
     {
       "File": "src/FDull/WorkspaceCache.fs",
@@ -177,7 +177,7 @@
       "File": "src/FDull/Workspace.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:0d3f439cf145b2e84d990684151883385045995d1817f370b3281d71eb8a2ea8"
+      "Digest": "sha256:30d6c5f5cbca038a4ccdc0c2aa95b404070abe2fd851208e576f2a8e855a441d"
     },
     {
       "File": "src/FDull/RuleCheck.fs",
@@ -207,7 +207,7 @@
       "File": "src/FDull.Tool/Program.fs",
       "Project": "src/FDull.Tool/FDull.Tool.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:7e221124c87de9b5c0f63edf6b9f5ccb45df84dcc04b41644e331645507fa3bb"
+      "Digest": "sha256:1acec28543f5abfe14405821cbfa3631e8806624f7a439699091dcfe2fffca3f"
     },
     {
       "File": "src/FDull.Worker/Program.fs",
@@ -231,7 +231,7 @@
       "File": "tests/FDull.Tests/SafetyTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:97e7954d302b08dad2cad666f300f5800bfe6acc0a3d30d31a1a0c885aba7f91"
+      "Digest": "sha256:8a34c6bf9cffbcdf2e52b1772665915c0778610a4c432b5fdfb6d8f187a37192"
     },
     {
       "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
@@ -261,13 +261,13 @@
       "File": "tests/FDull.Tests/WorkspaceTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:cd8355aee9e9662d75e7f7e7afbc013109543f05141cccf518f37aa597df4800"
+      "Digest": "sha256:f8073aab8a6f0db9abe99f16e47941086f92241db412711a015a92ed4f07c4a8"
     },
     {
       "File": "tests/FDull.Tests/ProjectTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:ee206c23f2656b9ca1cf752f82b9febbaba353aae74607f7d18efe619a5a948b"
+      "Digest": "sha256:496427e2d6da9b7a445c197e9dc34b056dc826ae43dbdc3e438015ccfa4cb2f2"
     },
     {
       "File": "tests/FDull.Tests/CheckTests.fs",
@@ -325,7 +325,7 @@
     },
     {
       "File": "Directory.Build.props",
-      "Digest": "sha256:620df66c5b98e50cc2be6b9401bf69396c1474af3594e1eaddc63739f73e2c15"
+      "Digest": "sha256:2450b72e2336b0a5ba757f805b47af5802702c04ce79f26b463cc89da1bb79f2"
     },
     {
       "File": "Directory.Build.targets",
@@ -10455,13 +10455,6 @@
       "File": "src/FDull/WorkspaceEngine.fs",
       "Owner": "FDull.WorkspaceEngine.analyze",
       "Kind": "member",
-      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | P:System.Lazy`1.Value",
-      "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
-    },
-    {
-      "File": "src/FDull/WorkspaceEngine.fs",
-      "Owner": "FDull.WorkspaceEngine.analyze",
-      "Kind": "member",
       "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | P:System.Type.Assembly",
       "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
     },
@@ -10617,6 +10610,13 @@
       "Owner": "FDull.WorkspaceEngine.checker",
       "Kind": "member",
       "Identity": "FSharp.Compiler.Service, Version=43.12.201.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:FSharp.Compiler.CodeAnalysis.FSharpChecker.Create(Microsoft.FSharp.Core.FSharpOption{System.Int32},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{FSharp.Compiler.CodeAnalysis.LegacyReferenceResolver},Microsoft.FSharp.Core.FSharpOption{Microsoft.FSharp.Core.FSharpFunc{System.Tuple{System.String,System.DateTime},Microsoft.FSharp.Core.FSharpOption{System.Tuple{System.Object,System.IntPtr,System.Int32}}}},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{FSharp.Compiler.CodeAnalysis.DocumentSource},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{FSharp.Compiler.CodeAnalysis.TransparentCompiler.CacheSizes})",
+      "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
+    },
+    {
+      "File": "src/FDull/WorkspaceEngine.fs",
+      "Owner": "FDull.WorkspaceEngine.checker",
+      "Kind": "member",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | P:System.Lazy`1.Value",
       "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
     },
     {
@@ -23621,13 +23621,6 @@
     {
       "File": "src/FDull/WorkspaceEngine.fs",
       "Owner": "FDull.WorkspaceEngine.compileForDiagnostics",
-      "Kind": "member",
-      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | P:System.Lazy`1.Value",
-      "Reason": "Compiles every fingerprinted workspace project with pinned FCS into a private temporary output, omitting only executable manifest emission. Compiler failures, missing output, errors and unrelated warnings block completion; the known FS3180 shape and unreliable FS3186 warnings are the only exclusions."
-    },
-    {
-      "File": "src/FDull/WorkspaceEngine.fs",
-      "Owner": "FDull.WorkspaceEngine.compileForDiagnostics",
       "Kind": "rule",
       "Identity": "ERR009 | ",
       "Reason": "Compiles every fingerprinted workspace project with pinned FCS into a private temporary output, omitting only executable manifest emission. Compiler failures, missing output, errors and unrelated warnings block completion; the known FS3180 shape and unreliable FS3186 warnings are the only exclusions."
@@ -24492,6 +24485,76 @@
       "Kind": "type",
       "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Object",
       "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer (dependency edge, a violating project and a deliberately failing export, repinned in temporary policy) proves --jobs 1 and 4 give identical lint/review JSON and exit codes, and invalid job counts exit 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.FactAttribute |  | unit",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.Transport.Codec.decode``1(System.String)",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Contains(System.String,System.String)",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal(System.String,System.String)",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(``0,``0)",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.True(System.Boolean,System.String)",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "rule",
+      "Identity": "MUT009 | ",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessOutput",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.WorkspaceReport",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``the transparent compiler leaves reports unchanged and shares no cached result``",
+      "Kind": "type",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Object",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --transparent-compiler, a stored result answers only for the engine that produced it, and a repeated or valued flag exits 2. Filesystem changes stay in the unique temporary directory."
     },
     {
       "File": "src/FDull/Workspace.fs",

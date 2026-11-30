@@ -7,7 +7,7 @@ effects, controlled domain construction, explicit union cases and observed
 results. It uses FSharp.Compiler.Service to inspect resolved symbols and types,
 as well as source syntax. Aliases and nested payloads do not escape the checks.
 
-This is a strict, experimental **0.3.0-preview.4** release for teams that want a
+This is a strict, experimental **0.3.0-preview.5** release for teams that want a
 small approved vocabulary and reviewable exceptions. It is not a new language
 or a proof that a program is safe.
 
@@ -98,7 +98,7 @@ Install locally in a repository:
 
 ```sh
 dotnet new tool-manifest
-dotnet tool install FDull.Tool --version 0.3.0-preview.4
+dotnet tool install FDull.Tool --version 0.3.0-preview.5
 ```
 
 Pin `global.json`:
@@ -743,6 +743,7 @@ dotnet fdull lint . --format sarif
 dotnet fdull review .
 dotnet fdull review . --format json
 dotnet fdull verify . --jobs 4 --timings
+dotnet fdull lint . --transparent-compiler
 dotnet fdull cache clear .
 dotnet fdull coverage
 dotnet fdull policy-digest services/billing/fdull.json
@@ -761,6 +762,13 @@ from 256 to 16384; the default is 512. The worker's working-set limit is twice i
 heap. A worker that runs out of memory makes the check incomplete, never clean.
 Library callers set `WorkspaceOptions.MemoryMiB`; `Workspace.defaultOptions` holds
 the defaults.
+
+`--transparent-compiler` has each analysis worker check with the transparent
+compiler of FSharp.Compiler.Service in place of its background compiler. It is off
+by default: the compiler service marks that engine as experimental. Reports and
+exit codes are the same with either engine, and a worker spends less time checking
+with it. A cached result answers only for the engine that produced it. Library
+callers set `WorkspaceOptions.TransparentCompiler`.
 
 `verify` rebuilds each project after analyzing it, which changes the inputs of
 every project that references it. So a project starts only after every project it
@@ -912,7 +920,7 @@ For live editor feedback in FsAutocomplete/Ionide, reference the analyzer as a
 development dependency in each checked project:
 
 ```xml
-<PackageReference Include="FDull.Analyzers" Version="0.3.0-preview.4"
+<PackageReference Include="FDull.Analyzers" Version="0.3.0-preview.5"
                   PrivateAssets="All" IncludeAssets="analyzers" />
 ```
 
@@ -922,7 +930,7 @@ fingerprints, builds or policy capabilities. `fdull verify` remains the complete
 repository gate. Analyzer suppression comments are themselves FDull violations
 and do not affect the authoritative CLI.
 
-Reference `FDull` version `0.3.0-preview.4` to consume `SafetyDiagnostic`,
+Reference `FDull` version `0.3.0-preview.5` to consume `SafetyDiagnostic`,
 `SafetyReport`, workspace policy types and `SafetyEngine.check`. The in-process
 engine accepts ordered, fingerprinted source/reference inputs. Hosts must enforce
 process limits themselves; the library package does not install a worker beside

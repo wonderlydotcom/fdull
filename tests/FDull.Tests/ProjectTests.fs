@@ -834,7 +834,8 @@ module ProjectTests =
                 Workspace.checkTimed
                     { Jobs = 1
                       Cache = false
-                      MemoryMiB = 255 }
+                      MemoryMiB = 255
+                      TransparentCompiler = false }
                     root
 
             Assert.False starved.Complete
@@ -880,6 +881,38 @@ module ProjectTests =
                   [ "lint"; "."; "--memory"; "512M" ]
                   [ "review"; "."; "--memory" ]
                   [ "review"; "."; "--memory"; "512"; "--memory"; "1024" ] ] do
+                Assert.Equal(2, (runCli root invalid).ExitCode))
+
+    [<Fact>]
+    let ``the transparent compiler leaves reports unchanged and shares no cached result`` () =
+        withDirectory (fun root ->
+            restoreProjects root (counter "App") (increment "Other")
+
+            for command in [ "lint"; "review" ] do
+                let background = runCli root [ command; "."; "--format"; "json"; "--no-cache" ]
+
+                let transparent =
+                    runCli root [ command; "."; "--transparent-compiler"; "--no-cache"; "--format"; "json" ]
+
+                Assert.True(background.ExitCode = 1, background.Error + background.Output)
+                Assert.Equal(background.ExitCode, transparent.ExitCode)
+                Assert.Equal(background.Output, transparent.Output)
+                Assert.Contains("MUT001", background.Output)
+
+            // A stored result answers only for the engine that produced it.
+            let lint arguments =
+                (runCli root ([ "lint"; "."; "--format"; "json" ] @ arguments)).Output
+                |> Codec.decode<WorkspaceReport>
+
+            Assert.Equal(0, (lint []).Cached)
+            Assert.Equal(0, (lint [ "--transparent-compiler" ]).Cached)
+            let warm = lint [ "--transparent-compiler" ]
+            Assert.Equal(3, warm.Projects.Length)
+            Assert.Equal(3, warm.Cached)
+
+            for invalid in
+                [ [ "lint"; "."; "--transparent-compiler"; "--transparent-compiler" ]
+                  [ "review"; "."; "--transparent-compiler"; "true" ] ] do
                 Assert.Equal(2, (runCli root invalid).ExitCode))
 
     /// Probes for graph fixtures. While `bin/probe` exists, a project touches `bin/probe/<name>.start`
@@ -1082,7 +1115,16 @@ module ProjectTests =
             let span = probe root
 
             let timed =
-                runCli root [ "verify"; "."; "--timings"; "--jobs"; "4"; "--memory"; "768" ]
+                runCli
+                    root
+                    [ "verify"
+                      "."
+                      "--timings"
+                      "--jobs"
+                      "4"
+                      "--memory"
+                      "768"
+                      "--transparent-compiler" ]
 
             Assert.True(timed.ExitCode = 0, timed.Error + timed.Output)
             Assert.True(snd (span "A") < fst (span "B"), "B started before A finished")
@@ -1120,6 +1162,7 @@ module ProjectTests =
                   [ "verify"; "."; "--memory"; "16385" ]
                   [ "verify"; "."; "--memory"; "512"; "--memory"; "512" ]
                   [ "verify"; "."; "--timings"; "--timings" ]
+                  [ "verify"; "."; "--transparent-compiler"; "--transparent-compiler" ]
                   [ "verify"; "."; "--no-cache" ]
                   [ "verify"; "."; "--format"; "text" ]
                   [ "verify"; "--jobs"; "2" ] ] do

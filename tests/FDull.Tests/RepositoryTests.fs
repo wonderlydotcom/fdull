@@ -1412,7 +1412,8 @@ module RepositoryTests =
                     Repository.verifyTimedWith
                         { Jobs = 1
                           Cache = true
-                          MemoryMiB = 512 }
+                          MemoryMiB = 512
+                          TransparentCompiler = false }
                         root
                         All
 

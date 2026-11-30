@@ -46,12 +46,15 @@ type WorkspaceTiming =
       ValidationMilliseconds: int64 }
 
 /// How `lint`, `review` and `verify` run. `MemoryMiB` is each analysis worker's managed heap ceiling,
-/// from `SafetyLimits.minimumWorkerMemoryMiB` to `SafetyLimits.maximumWorkerMemoryMiB`. No option
-/// changes a complete report except its `Cached` counts; too little memory makes a check incomplete.
+/// from `SafetyLimits.minimumWorkerMemoryMiB` to `SafetyLimits.maximumWorkerMemoryMiB`.
+/// `TransparentCompiler` has each worker check with the compiler service's transparent compiler in
+/// place of its background compiler; a cached result answers only for the engine that produced it. No
+/// option changes a complete report except its `Cached` counts; too little memory makes a check incomplete.
 type WorkspaceOptions =
     { Jobs: int
       Cache: bool
-      MemoryMiB: int }
+      MemoryMiB: int
+      TransparentCompiler: bool }
 
 module Workspace =
     let validatePolicy platform =
@@ -508,7 +511,8 @@ module Workspace =
           BuildInputs = buildInputs
           ImportedBuildInputs = importedBuildInputs
           Policy = pin
-          PolicySlice = WorkspaceSlice.digest project document }
+          PolicySlice = WorkspaceSlice.digest project document
+          TransparentCompiler = false }
 
     /// Trust a worker response only after it matches the request and passes protocol validation.
     let private accept
@@ -562,6 +566,11 @@ module Workspace =
         document
         (request: WorkspaceRequest)
         =
+        // The request carries the engine choice: the worker reads it there, and the cache key includes it.
+        let request =
+            { request with
+                TransparentCompiler = options.TransparentCompiler }
+
         let worker = Path.Combine(AppContext.BaseDirectory, "safety-worker")
         let engine = Path.Combine(worker, "FDull.dll")
 
@@ -719,11 +728,13 @@ module Workspace =
     /// Projects analyzed at once by default.
     let defaultJobs = min Environment.ProcessorCount 4
 
-    /// `defaultJobs` concurrent projects, each worker heap capped at `SafetyLimits.workerMemoryMiB`, and no cache.
+    /// `defaultJobs` concurrent projects, each worker heap capped at `SafetyLimits.workerMemoryMiB`, no
+    /// cache, and the compiler service's background compiler.
     let defaultOptions =
         { Jobs = defaultJobs
           Cache = false
-          MemoryMiB = SafetyLimits.workerMemoryMiB }
+          MemoryMiB = SafetyLimits.workerMemoryMiB
+          TransparentCompiler = false }
 
     let checkProject platform project =
         checkProjectWith defaultOptions platform project
