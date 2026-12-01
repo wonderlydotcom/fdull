@@ -48,13 +48,17 @@ type WorkspaceTiming =
 /// How `lint`, `review` and `verify` run. `MemoryMiB` is each analysis worker's managed heap ceiling,
 /// from `SafetyLimits.minimumWorkerMemoryMiB` to `SafetyLimits.maximumWorkerMemoryMiB`.
 /// `TransparentCompiler` has each worker check with the compiler service's transparent compiler in
-/// place of its background compiler; a cached result answers only for the engine that produced it. No
-/// option changes a complete report except its `Cached` counts; too little memory makes a check incomplete.
+/// place of its background compiler; a cached result answers only for the engine that produced it.
+/// `ReuseWorkers` has `lint` and `review` give a worker process several projects in turn, where each
+/// project otherwise gets a process of its own; `verify` starts a process for each project whatever it
+/// says. No option changes a complete report except its `Cached` counts; too little memory makes a
+/// check incomplete.
 type WorkspaceOptions =
     { Jobs: int
       Cache: bool
       MemoryMiB: int
-      TransparentCompiler: bool }
+      TransparentCompiler: bool
+      ReuseWorkers: bool }
 
 module Workspace =
     let validatePolicy platform =
@@ -583,9 +587,11 @@ module Workspace =
 
     /// Analyze one project. With `options.Cache`, a stored response for the same key is accepted through the
     /// same checks as a fresh one; anything else runs the worker, and a complete accepted response is stored.
+    /// `run` gives the request to a worker: a process for this one project, or one that serves several.
     let private analyzeTimed
         (options: WorkspaceOptions)
         (runtime: string option)
+        (run: SafetyProcessLimits -> ProcessStartInfo -> string -> Result<SafetyProcessOutput, string>)
         advisory
         document
         (request: WorkspaceRequest)
@@ -665,17 +671,16 @@ module Workspace =
                 let text = Codec.encode request
                 let clock = Stopwatch.StartNew()
 
-                let run =
-                    SafetyProcess.run
-                        { Milliseconds = 210000
-                          OutputCharacters =
-                            if advisory then
-                                SafetyLimits.workspaceReviewCharacters
-                            else
-                                SafetyLimits.workspaceReportCharacters
-                          WorkingSetBytes = 2L * SafetyLimits.heapBytes options.MemoryMiB }
-                        start
-                        text
+                let limits =
+                    { Milliseconds = 210000
+                      OutputCharacters =
+                        if advisory then
+                            SafetyLimits.workspaceReviewCharacters
+                        else
+                            SafetyLimits.workspaceReportCharacters
+                      WorkingSetBytes = 2L * SafetyLimits.heapBytes options.MemoryMiB }
+
+                let run = run limits start text
 
                 let elapsed = clock.ElapsedMilliseconds
 
@@ -693,7 +698,7 @@ module Workspace =
                     accepted, elapsed
 
     /// The parent's own work is everything outside the export and worker processes.
-    let private measured build options advisory root (document, pin) project =
+    let private measured build options run advisory root (document, pin) project =
         let clock = Stopwatch.StartNew()
         let invocation = invocation build root document project
         let exported = clock.ElapsedMilliseconds
@@ -705,7 +710,7 @@ module Workspace =
             | Ok invocation, Ok assembly ->
                 { requestFrom root project (document, pin) invocation with
                     Compiled = assembly }
-                |> analyzeTimed options (workerRuntime build) advisory document
+                |> analyzeTimed options (workerRuntime build) run advisory document
 
         result,
         { Project = project
@@ -734,7 +739,11 @@ module Workspace =
             if policy.Sources |> List.exists (fun source -> source.Project = relative) then
                 export root relative
                 |> Result.map (requestFrom root relative (policy, pin))
-                |> Result.bind (analyzeTimed options None false policy >> fst >> Result.map _.Analysis)
+                |> Result.bind (
+                    analyzeTimed options None SafetyProcess.run false policy
+                    >> fst
+                    >> Result.map _.Analysis
+                )
             else
                 Error "ARCH002: The project is not assigned by workspace policy."
         with error ->
@@ -755,12 +764,13 @@ module Workspace =
     let defaultJobs = min Environment.ProcessorCount 4
 
     /// `defaultJobs` concurrent projects, each worker heap capped at `SafetyLimits.workerMemoryMiB`, no
-    /// cache, and the compiler service's background compiler.
+    /// cache, the compiler service's background compiler, and a worker process for each project.
     let defaultOptions =
         { Jobs = defaultJobs
           Cache = false
           MemoryMiB = SafetyLimits.workerMemoryMiB
-          TransparentCompiler = false }
+          TransparentCompiler = false
+          ReuseWorkers = false }
 
     let checkProject platform project =
         checkProjectWith defaultOptions platform project
@@ -829,9 +839,29 @@ module Workspace =
 
         collect items
 
+    /// Run `work` with the function that gives one request to a worker, and return what it returned
+    /// with the errors of the workers themselves. With `reuse`, a worker serves several of the run's
+    /// `projects` in turn; otherwise each project gets a process. A reused worker reports a failure in
+    /// its response, so text on its error stream is the runtime's own, and the run does not pass with it.
+    let private withWorkers reuse (projects: string list) work =
+        if reuse then
+            let outcome, written =
+                SafetyWorkers.supervise projects.Length (fun send ->
+                    work (fun limits (start: ProcessStartInfo) text ->
+                        // A worker serves requests in turn only when it is started for it.
+                        start.ArgumentList.Add "--reuse"
+                        send limits start text))
+
+            outcome,
+            written
+            |> List.map (fun text -> "BUILD003: An analysis worker wrote to its error stream: " + text)
+        else
+            work SafetyProcess.run, []
+
     /// With `ordered`, a project's analysis waits for every project it references, as `verify` requires.
     /// With `manifest`, the inventory and invocations come from that Bazel manifest in place of MSBuild.
-    let private checkMeasured platform jobs ordered (manifest: string option) checkProject =
+    /// With `reuse`, the function `checkProject` receives gives a worker several projects in turn.
+    let private checkMeasured platform jobs ordered (manifest: string option) reuse checkProject =
         let root = Path.GetFullPath platform
         let errors = ResizeArray<string>()
         let projects = ResizeArray<WorkspaceProjectReport>()
@@ -862,7 +892,11 @@ module Workspace =
                 else
                     Map.empty
 
-            for project, outcome in schedule jobs dependencies (checkProject build (policy, pin)) projectFiles do
+            let outcomes, stray =
+                withWorkers reuse projectFiles (fun run ->
+                    schedule jobs dependencies (checkProject build run (policy, pin)) projectFiles)
+
+            for project, outcome in outcomes do
                 match outcome with
                 | Ok(result, timing) ->
                     Option.iter timings.Add timing
@@ -871,6 +905,9 @@ module Workspace =
                     | Ok report -> projects.Add report
                     | Error error -> errors.Add(project + ": " + error)
                 | Error(error: exn) -> errors.Add error.Message
+
+            for error in stray do
+                errors.Add error
 
             if
                 errors.Count = 0
@@ -916,7 +953,7 @@ module Workspace =
     /// Verification rebuilds each analyzed project, rewriting its consumers' inputs, so a project's check
     /// starts only after every project it references has finished. `checkProject` returns its timing.
     let internal checkUsing platform jobs checkProject =
-        checkMeasured platform jobs true None (fun _ _ project ->
+        checkMeasured platform jobs true None false (fun _ _ _ project ->
             let result, timing = checkProject project
             result, Some timing)
 
@@ -926,8 +963,8 @@ module Workspace =
         let root = Path.GetFullPath platform
 
         let outcome =
-            checkMeasured root options.Jobs false None (fun build policy project ->
-                let result, timing = measured build options false root policy project
+            checkMeasured root options.Jobs false None options.ReuseWorkers (fun build run policy project ->
+                let result, timing = measured build options run false root policy project
                 result |> Result.map _.Analysis, Some timing)
 
         if options.Cache then
@@ -944,9 +981,9 @@ module Workspace =
     let checkManifestTimed (options: WorkspaceOptions) platform (manifest: string) =
         let root = Path.GetFullPath platform
 
-        checkMeasured root options.Jobs false (Some manifest) (fun build policy project ->
+        checkMeasured root options.Jobs false (Some manifest) options.ReuseWorkers (fun build run policy project ->
             let result, timing =
-                measured build { options with Cache = false } false root policy project
+                measured build { options with Cache = false } run false root policy project
 
             result |> Result.map _.Analysis, Some timing)
 
@@ -976,12 +1013,13 @@ module Workspace =
                 document.Sources
                 |> List.map (fun source -> input (Path.Combine(root, source.File)))
 
-            for project, outcome in
-                schedule
-                    options.Jobs
-                    Map.empty
-                    (measured build options true root (document, pin))
-                    (WorkspaceAudit.order document.Projects) do
+            let projectFiles = WorkspaceAudit.order document.Projects
+
+            let outcomes, stray =
+                withWorkers options.ReuseWorkers projectFiles (fun run ->
+                    schedule options.Jobs Map.empty (measured build options run true root (document, pin)) projectFiles)
+
+            for project, outcome in outcomes do
                 match outcome with
                 | Ok(result, timing) ->
                     timings.Add timing
@@ -990,6 +1028,9 @@ module Workspace =
                     | Ok report -> projects.Add report
                     | Error error -> errors.Add(project + ": " + error)
                 | Error(error: exn) -> errors.Add error.Message
+
+            for error in stray do
+                errors.Add error
 
             if
                 pin <> input pin.Path
@@ -1061,6 +1102,44 @@ module Workspace =
         with error ->
             Console.Error.WriteLine("BUILD003: " + error.Message)
             3
+
+    /// Answer each request from `input` until it ends, as a worker that serves several projects. A
+    /// response carries the exit code, report and error text that a worker of one project would end with.
+    let private serveManyUsing advisory (input: TextReader) (output: TextWriter) =
+        SafetyWorkers.serve SafetyLimits.messageCharacters input output (fun text ->
+            // A project starts with the whole heap, as it would in a new process: what the last one
+            // left is collected first. The worker then ends without a collection nobody waits for.
+            GC.Collect()
+
+            try
+                let request = Codec.decode<WorkspaceRequest> text
+
+                // A worker of one project starts in the project's directory, and the compiler
+                // resolves a relative path in the invocation against it.
+                Environment.CurrentDirectory <-
+                    Path.GetDirectoryName request.Project
+                    |> FDull.Transport.External.required "workspace.project-parent"
+
+                if advisory then
+                    let review = WorkspaceEngine.review request
+
+                    { ExitCode = review.Analysis.Report.ExitCode
+                      Output = Codec.encode review
+                      Error = "" }
+                else
+                    let report = WorkspaceEngine.check request
+
+                    { ExitCode = report.Report.ExitCode
+                      Output = Codec.encode report
+                      Error = "" }
+            with error ->
+                { ExitCode = 3
+                  Output = ""
+                  Error = "BUILD003: " + error.Message })
+
+    let serveMany input output = serveManyUsing false input output
+
+    let serveManyReview input output = serveManyUsing true input output
 
     let serve input output = serveUsing false input output
 

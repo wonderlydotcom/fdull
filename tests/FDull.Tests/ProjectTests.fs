@@ -835,7 +835,8 @@ module ProjectTests =
                     { Jobs = 1
                       Cache = false
                       MemoryMiB = 255
-                      TransparentCompiler = false }
+                      TransparentCompiler = false
+                      ReuseWorkers = false }
                     root
 
             Assert.False starved.Complete
@@ -913,6 +914,43 @@ module ProjectTests =
             for invalid in
                 [ [ "lint"; "."; "--transparent-compiler"; "--transparent-compiler" ]
                   [ "review"; "."; "--transparent-compiler"; "true" ] ] do
+                Assert.Equal(2, (runCli root invalid).ExitCode))
+
+    [<Fact>]
+    let ``reused workers leave reports unchanged`` () =
+        withDirectory (fun root ->
+            restoreProjects root (counter "App") (increment "Other")
+
+            // With one job, one worker serves the three projects in turn, the violating one among them.
+            for command in [ "lint"; "review" ] do
+                let single =
+                    runCli root [ command; "."; "--format"; "json"; "--no-cache"; "--jobs"; "1" ]
+
+                let reused =
+                    runCli
+                        root
+                        [ command
+                          "."
+                          "--reuse-workers"
+                          "--jobs"
+                          "1"
+                          "--no-cache"
+                          "--format"
+                          "json" ]
+
+                Assert.True(single.ExitCode = 1, single.Error + single.Output)
+                Assert.Equal(single.ExitCode, reused.ExitCode)
+                Assert.Equal(single.Output, reused.Output)
+                Assert.Contains("MUT001", single.Output)
+
+            // With several jobs, a worker ends as soon as no project is left for it.
+            let concurrent = runCli root [ "lint"; "."; "--reuse-workers"; "--no-cache" ]
+            Assert.True(concurrent.ExitCode = 1, concurrent.Error + concurrent.Output)
+
+            for invalid in
+                [ [ "lint"; "."; "--reuse-workers"; "--reuse-workers" ]
+                  [ "review"; "."; "--reuse-workers"; "true" ]
+                  [ "verify"; "."; "--reuse-workers" ] ] do
                 Assert.Equal(2, (runCli root invalid).ExitCode))
 
     /// Probes for graph fixtures. While `bin/probe` exists, a project touches `bin/probe/<name>.start`

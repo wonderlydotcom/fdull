@@ -348,6 +348,119 @@ module SafetyWorkerTests =
             | Ok _ -> Assert.Fail "The working set limit was ignored."
             | Error message -> Assert.Contains("working-set budget", message))
 
+    /// Supervise workers that expect `requests` requests, and run `action` with a function that sends
+    /// one to the process fixture in its `reuse` mode, where a worker answers requests in turn, and with
+    /// the file that holds the identifier of the process started last. Returns what the workers wrote
+    /// to their error streams.
+    let private withReusedFixture (requests: int) action =
+        temporary (fun directory ->
+            let marker = Path.Combine(directory, "pid")
+
+            SafetyWorkers.supervise requests (fun send ->
+                action
+                    (fun processLimits (request: string) ->
+                        let start =
+                            ProcessStartInfo(Path.Combine(runtimeRoot, "dotnet"), WorkingDirectory = directory)
+
+                        start.ArgumentList.Add(
+                            Path.Combine(
+                                AppContext.BaseDirectory,
+                                "../../../../FDull.ProcessFixture/bin/Release/net10.0/FDull.ProcessFixture.dll"
+                            )
+                        )
+
+                        start.ArgumentList.Add "reuse"
+                        start.ArgumentList.Add marker
+                        start.Environment["DOTNET_ROOT"] <- runtimeRoot
+                        send processLimits start request)
+                    marker)
+            |> snd)
+
+    /// The process that answered an `identity` request.
+    let private identity send =
+        match send limits "identity" with
+        | Ok(response: SafetyProcessOutput) when response.ExitCode = 0 -> response.Output
+        | Ok response -> failwith $"Unexpected exit code %d{response.ExitCode}."
+        | Error message -> failwith message
+
+    [<Fact>]
+    let ``a reused worker answers requests in turn and a failed one is replaced`` () =
+        let written =
+            withReusedFixture 16 (fun send marker ->
+                // One process answers consecutive requests.
+                let first = identity send
+                Assert.Equal<string>(first, identity send)
+
+                // A response carries the exit code and both texts that a single-use worker ends with.
+                Assert.Equal(
+                    Ok
+                        { ExitCode = 3
+                          Output = ""
+                          Error = "deliberate request failure" },
+                    send limits "error"
+                )
+
+                Assert.Equal<string>(first, identity send)
+
+                // A worker that ends, answers out of form or breaks a limit fails its request and is
+                // killed. The next request gets a new process.
+                for request, reason, processLimits in
+                    [ "exit", "without a response", limits
+                      "garbled", "without a response", limits
+                      "hang", "time budget", { limits with Milliseconds = 1000 }
+                      "hang", "working-set budget", { limits with WorkingSetBytes = 1L } ] do
+                    let before = identity send
+
+                    match send processLimits request with
+                    | Ok response -> Assert.Fail $"Unexpected response: %d{response.ExitCode}"
+                    | Error message -> Assert.Contains(reason, message)
+
+                    assertStopped marker
+                    Assert.NotEqual<string>(before, identity send))
+
+        Assert.Empty written
+
+    [<Fact>]
+    let ``no worker outlives its last request and a worker's error stream is reported`` () =
+        let written =
+            withReusedFixture 2 (fun send marker ->
+                // The second request is the last one expected, so its worker ends with the answer.
+                let first = identity send
+                Assert.Equal<string>(first, identity send)
+                assertStopped marker
+
+                // A request beyond the count is still answered, by a process of its own.
+                match send limits "noise" with
+                | Ok response -> Assert.NotEqual<string>(first, response.Output)
+                | Error message -> failwith message)
+
+        // A worker reports a failure in its response, so text on its error stream is reported apart.
+        Assert.Equal<string list>([ "deliberate noise" ], written)
+
+    [<Fact>]
+    let ``a worker's loop answers each framed request and ends on one out of form`` () =
+        let serve (requests: string) =
+            use input = new StringReader(requests)
+            use output = new StringWriter()
+
+            let code =
+                SafetyWorkers.serve 8 input output (fun text ->
+                    { ExitCode = text.Length
+                      Output = text.ToUpperInvariant()
+                      Error = "!" })
+
+            code, output.ToString()
+
+        Assert.Equal((0, "5 5 1\nFIRST!6 6 1\nSECOND!"), serve "5\nfirst6\nsecond")
+        Assert.Equal((0, ""), serve "")
+
+        // A request over the limit, one cut short and a line that is no count each end the worker.
+        for malformed in [ "9\nexcessive"; "5\ncut"; "five\nfirst"; "-1\n" ] do
+            Assert.Equal((3, ""), serve malformed)
+
+        // The requests before it were answered.
+        Assert.Equal((3, "5 5 1\nFIRST!"), serve "5\nfirst9\nexcessive")
+
     [<Fact>]
     let ``worker runtime configuration enforces the managed heap limit`` () =
         runFixture "heap-limit" limits (fun result marker ->

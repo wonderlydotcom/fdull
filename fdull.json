@@ -69,7 +69,7 @@
       "File": "tests/FDull.Tests/RepositoryTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:4deab9962a0c0f032872d60b3c0b5a1fa0f38975eec40eef76276c6fdf8652ea"
+      "Digest": "sha256:d48869260f0c7024a18136fdf0214445a0dc19c7b095262d68ae87b4d21e06b5"
     },
     {
       "File": "src/FDull/External.fs",
@@ -105,7 +105,7 @@
       "File": "src/FDull/SafetyLimits.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:ec30c76bdf095d64a7c34995e4e4446dcc1a39002e004ca4eda0ee18b94f1e1e"
+      "Digest": "sha256:b311d845183c6746869fd2fd3c560a42affe59e99d43100629e40b7293c01a64"
     },
     {
       "File": "src/FDull/SafetyRanges.fs",
@@ -165,7 +165,7 @@
       "File": "src/FDull/WorkspaceEngine.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:a4e7f6ea7073b74d6d909946f12a4ed5cf257ed6b7f306277f9f58b19ac13868"
+      "Digest": "sha256:a73f15f004da10ed971ba68b9dd8b5ffeab039ebc2291bb72d1eb854ffb0dd20"
     },
     {
       "File": "src/FDull/WorkspaceCache.fs",
@@ -177,7 +177,7 @@
       "File": "src/FDull/Workspace.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:6f54b676cf26a7d462e1b7ffc3692b8e4e2d75b57e1e1b316b84099f0a90b468"
+      "Digest": "sha256:55ccba1df225afe95a589a658251cbd47c3c3dfab56004518276b37717300d86"
     },
     {
       "File": "src/FDull/RuleCheck.fs",
@@ -207,19 +207,19 @@
       "File": "src/FDull.Tool/Program.fs",
       "Project": "src/FDull.Tool/FDull.Tool.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:1acec28543f5abfe14405821cbfa3631e8806624f7a439699091dcfe2fffca3f"
+      "Digest": "sha256:8dcb2737c56e6c6c1d5d0e9a8a7773591ff95ad8a39a3bdef5a646dacf2726c6"
     },
     {
       "File": "src/FDull.Worker/Program.fs",
       "Project": "src/FDull.Worker/FDull.Worker.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:70b676102bf9e323b9ab699a6c33c3cb2ebd0e58fffaa0551ec3486ea9ac0b33"
+      "Digest": "sha256:50139bb96fa8a2f73a22da29c72c7d63c4c3fb136c16ae7d450fca22a3ccf594"
     },
     {
       "File": "tests/FDull.ProcessFixture/Program.fs",
       "Project": "tests/FDull.ProcessFixture/FDull.ProcessFixture.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:bd7a92d24ce44a81595f0bb88a83ede576b6a3d884655abdfce13866d99a6995"
+      "Digest": "sha256:b306153e92de1fbd4ed2ecada3361b00a9514b14e569dc1208c05977346ee508"
     },
     {
       "File": "tests/FDull.Tests/Fixtures.fs",
@@ -237,7 +237,7 @@
       "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:03d1346368cdf9c3800242bd0bab7e8d82fc44bff86e26e31e8d8f6ebbf80a4d"
+      "Digest": "sha256:03f0a17984432e3c16644c2bac5abaaec886a94f5f065f14026b9ccfdeb4dc4c"
     },
     {
       "File": "tests/FDull.Tests/SafetyRangeTests.fs",
@@ -267,7 +267,7 @@
       "File": "tests/FDull.Tests/ProjectTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:636c7a03570cdee4344396f8e4f4650081653876168774915f4e7819b23107f3"
+      "Digest": "sha256:d48624dfe7850879c2b97d4d3ce7bdc0bf12478e4af8461067384ad01fd1e0a6"
     },
     {
       "File": "tests/FDull.Tests/CheckTests.fs",
@@ -325,7 +325,7 @@
     },
     {
       "File": "Directory.Build.props",
-      "Digest": "sha256:2450b72e2336b0a5ba757f805b47af5802702c04ce79f26b463cc89da1bb79f2"
+      "Digest": "sha256:09ba4baa0daa929b5524f20d1bf9a94e0385015c615622beb0665126b5472d3e"
     },
     {
       "File": "Directory.Build.targets",
@@ -10603,41 +10603,6 @@
       "Owner": "FDull.WorkspaceEngine.analyze",
       "Kind": "type",
       "Identity": "source:src/FDull/SafetySyntax.fs | FDull.SourceSyntax",
-      "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
-    },
-    {
-      "File": "src/FDull/WorkspaceEngine.fs",
-      "Owner": "FDull.WorkspaceEngine.checker",
-      "Kind": "member",
-      "Identity": "FSharp.Compiler.Service, Version=43.12.201.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:FSharp.Compiler.CodeAnalysis.FSharpChecker.Create(Microsoft.FSharp.Core.FSharpOption{System.Int32},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{FSharp.Compiler.CodeAnalysis.LegacyReferenceResolver},Microsoft.FSharp.Core.FSharpOption{Microsoft.FSharp.Core.FSharpFunc{System.Tuple{System.String,System.DateTime},Microsoft.FSharp.Core.FSharpOption{System.Tuple{System.Object,System.IntPtr,System.Int32}}}},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{FSharp.Compiler.CodeAnalysis.DocumentSource},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{FSharp.Compiler.CodeAnalysis.TransparentCompiler.CacheSizes})",
-      "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
-    },
-    {
-      "File": "src/FDull/WorkspaceEngine.fs",
-      "Owner": "FDull.WorkspaceEngine.checker",
-      "Kind": "member",
-      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | P:System.Lazy`1.Value",
-      "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
-    },
-    {
-      "File": "src/FDull/WorkspaceEngine.fs",
-      "Owner": "FDull.WorkspaceEngine.checker",
-      "Kind": "rule",
-      "Identity": "EFFECT003 | ",
-      "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
-    },
-    {
-      "File": "src/FDull/WorkspaceEngine.fs",
-      "Owner": "FDull.WorkspaceEngine.checker",
-      "Kind": "type",
-      "Identity": "FSharp.Compiler.Service, Version=43.12.201.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | FSharp.Compiler.CodeAnalysis.FSharpChecker",
-      "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
-    },
-    {
-      "File": "src/FDull/WorkspaceEngine.fs",
-      "Owner": "FDull.WorkspaceEngine.checker",
-      "Kind": "type",
-      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Lazy`1",
       "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Mutable report buffers remain worker-local."
     },
     {
@@ -33949,6 +33914,1378 @@
       "Kind": "type",
       "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.WorkspaceReport",
       "Reason": "Non-shipping end-to-end regression through the real worker and the built CLI on the isolated Bazel-style workspace: a project whose manifest names its compiled assembly gets no diagnostic compile, so a seeded FS3180 capture stops blocking while MUT001 and MUT002 still report; a clean workspace reports the same either way; an invocation that keeps FS3180 a warning keeps the compile; a misnamed or absent assembly blocks with BUILD003."
+    },
+    {
+      "File": "src/FDull.Worker/Program.fs",
+      "Owner": "FDull.Worker.Program.main",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.Workspace.serveMany(System.IO.TextReader,System.IO.TextWriter)",
+      "Reason": "Bounded worker entry point selects the fixed application/workspace protocol and owns console IO only; with --reuse it selects the framed loop of the same protocol, and all analysis runs through the same fail-closed engine."
+    },
+    {
+      "File": "src/FDull.Worker/Program.fs",
+      "Owner": "FDull.Worker.Program.main",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.Workspace.serveManyReview(System.IO.TextReader,System.IO.TextWriter)",
+      "Reason": "Bounded worker entry point selects the fixed application/workspace protocol and owns console IO only; with --reuse it selects the framed loop of the same protocol, and all analysis runs through the same fail-closed engine."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Collections.ArrayModule.ZeroCreate``1(System.Int32)",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.TextReader.ReadBlock(System.Char[],System.Int32,System.Int32)",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.TextReader.ReadLine",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.TextWriter.Flush",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.TextWriter.Write(System.String)",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Int32.TryParse(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Int32@)",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.String.#ctor(System.Char[])",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Globalization.CultureInfo.InvariantCulture",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "rule",
+      "Identity": "EFFECT003 | FDull.SafetyWorkers.serve",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "rule",
+      "Identity": "MUT001 | ",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "rule",
+      "Identity": "MUT001 | status",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "rule",
+      "Identity": "MUT002 | ",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "rule",
+      "Identity": "MUT009 | ",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "rule",
+      "Identity": "NULL001 | ",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "type",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | []",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IFormatProvider",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextReader",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.serve",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextWriter",
+      "Reason": "The worker's half of the framed protocol: reads each bounded request from the given reader, answers through the caller's function and writes one framed response, until the input ends. A request over the limit, one cut short or a malformed count ends the loop with exit code 3. In-memory stream tests cover each case."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Collections.ArrayModule.Map``2(Microsoft.FSharp.Core.FSharpFunc{``0,``1},``0[])",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Collections.ArrayModule.ZeroCreate``1(System.Int32)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Core.LanguagePrimitives.IntrinsicOperators.op_AddressOf``1(``0)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Core.Operators.Checked.ToInt64``1(Microsoft.FSharp.Core.FSharpFunc{``0,System.Int64},``0)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Core.Operators.InvalidArg``1(System.String,System.String)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Core.Operators.Ref``1(``0)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Collections.Concurrent, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Collections.Concurrent.ConcurrentQueue`1.#ctor",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Collections.Concurrent, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Collections.Concurrent.ConcurrentQueue`1.Enqueue(`0)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Collections.Concurrent, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Collections.Concurrent.ConcurrentQueue`1.TryDequeue(`0@)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.ComponentModel.Primitives, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.ComponentModel.Component.Dispose",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Diagnostics.Process.#ctor",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Diagnostics.Process.Kill(System.Boolean)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Diagnostics.Process.Refresh",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Diagnostics.Process.Start",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Diagnostics.Process.WaitForExit(System.Int32)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.Process.HasExited",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.Process.StandardError",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.Process.StandardInput",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.Process.StandardOutput",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.Process.StartInfo",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.Process.WorkingSet64",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.ProcessStartInfo.RedirectStandardError",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.ProcessStartInfo.RedirectStandardInput",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.ProcessStartInfo.RedirectStandardOutput",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.ProcessStartInfo.UseShellExecute",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Diagnostics.Stopwatch.StartNew",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.StreamReader.ReadBlock(System.Char[],System.Int32,System.Int32)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.StreamReader.ReadLine",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.StreamWriter.Close",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.StreamWriter.Flush",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.StreamWriter.Write(System.String)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Int32.TryParse(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Int32@)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.String.#ctor(System.Char[],System.Int32,System.Int32)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Threading.Tasks.Task.Run``1(System.Func{``0})",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Threading.Tasks.Task.WaitAny(System.Threading.Tasks.Task[],System.Int32)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Array.Length",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.Stopwatch.ElapsedMilliseconds",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Globalization.CultureInfo.InvariantCulture",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Threading.Tasks.Task.IsCompleted",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Threading.Tasks.Task.IsCompletedSuccessfully",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Threading.Tasks.Task.IsFaulted",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Threading.Tasks.Task`1.Result",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Threading, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Threading.Interlocked.Decrement(System.Int32@)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "System.Threading, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Threading.Volatile.Read(System.Int32@)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | M:System.String.Split(System.Char,System.StringSplitOptions)",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "member",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | P:System.Exception.Message",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "CAST005 | ",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "EFFECT003 | FDull.SafetyWorkers.supervise",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "ERR001 | ",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "ERR004 | exception handler",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "ERR009 | ",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "MUT001 | ",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "MUT001 | failure",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "MUT001 | next",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "MUT001 | waiting",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "MUT001 | written",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "MUT002 | ",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "MUT008 | ",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "MUT009 | ",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "NATIVE003 | ",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "NULL001 | ",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "rule",
+      "Identity": "NULL005 | header",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | Microsoft.FSharp.Core.FSharpRef`1",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | []",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "System.Collections.Concurrent, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Collections.Concurrent.ConcurrentQueue`1",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.Process",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.ProcessStartInfo",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.Stopwatch",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IFormatProvider",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextReader",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Threading.Tasks.Task",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Threading.Tasks.Task`1",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Exception",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/SafetyLimits.fs",
+      "Owner": "FDull.SafetyWorkers.supervise",
+      "Kind": "type",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Threading.Tasks.Task`1",
+      "Reason": "Owns the startup of workers that answer several framed requests in turn, the time, output and working-set limits of each request, and the end of every worker when the caller's work returns. A worker that breaks a limit, ends or answers out of form is killed and its request fails. The count of unsent requests and the queues of waiting and started workers stay inside the call. Reuse-fixture tests require reuse, replacement after each failure, an exit with the last request and the reported error stream."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.checkManifestTimed",
+      "Kind": "type",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.ProcessStartInfo",
+      "Reason": "Passes on the function that gives one request to an analysis worker; its type names the fixed process description that analyzeTimed builds. The declaration neither reads nor changes one."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.checkMeasured",
+      "Kind": "type",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.ProcessStartInfo",
+      "Reason": "Passes on the function that gives one request to an analysis worker; its type names the fixed process description that analyzeTimed builds. The declaration neither reads nor changes one."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.checkTimed",
+      "Kind": "type",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.ProcessStartInfo",
+      "Reason": "Passes on the function that gives one request to an analysis worker; its type names the fixed process description that analyzeTimed builds. The declaration neither reads nor changes one."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.measured",
+      "Kind": "type",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.ProcessStartInfo",
+      "Reason": "Passes on the function that gives one request to an analysis worker; its type names the fixed process description that analyzeTimed builds. The declaration neither reads nor changes one."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.reviewMeasured",
+      "Kind": "type",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.ProcessStartInfo",
+      "Reason": "Passes on the function that gives one request to an analysis worker; its type names the fixed process description that analyzeTimed builds. The declaration neither reads nor changes one."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveMany",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextReader",
+      "Reason": "Bounded worker entry for a reused lint worker: binds the fixed framed loop to the console streams the worker program passes; all analysis runs through the same fail-closed engine."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveMany",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextWriter",
+      "Reason": "Bounded worker entry for a reused lint worker: binds the fixed framed loop to the console streams the worker program passes; all analysis runs through the same fail-closed engine."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyReview",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextReader",
+      "Reason": "Reviewed advisory tooling: the reused review worker binds the fixed framed loop to the console streams the worker program passes; current-source findings stay separate from certification."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyReview",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextWriter",
+      "Reason": "Reviewed advisory tooling: the reused review worker binds the fixed framed loop to the console streams the worker program passes; current-source findings stay separate from certification."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.GC.Collect",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.Path.GetDirectoryName(System.String)",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Environment.CurrentDirectory",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "member",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | P:System.Exception.Message",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "rule",
+      "Identity": "ERR001 | ",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "rule",
+      "Identity": "ERR004 | exception handler",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "rule",
+      "Identity": "MUT002 | ",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextReader",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextWriter",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.serveManyUsing",
+      "Kind": "type",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Exception",
+      "Reason": "Reused workspace worker: answers each framed request with the exit code, report and error text that a single-use worker ends with, through the same fail-closed engine. It moves to the project's directory first, because the compiler resolves a relative path of the invocation against it, and collects the heap before each project so it starts with all of it. A request that cannot be analyzed is answered as BUILD003 with exit code 3. The CLI regression sends three projects through one worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.withWorkers",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.ProcessStartInfo.ArgumentList",
+      "Reason": "Starts a reused analysis worker with the --reuse argument, which selects its framed request loop, on the fixed process description the parent built; a single-use worker never gets the argument. The CLI regression proves lint and review report the same with either kind of worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.withWorkers",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Collections.ObjectModel.Collection`1.Add(`0)",
+      "Reason": "Starts a reused analysis worker with the --reuse argument, which selects its framed request loop, on the fixed process description the parent built; a single-use worker never gets the argument. The CLI regression proves lint and review report the same with either kind of worker."
+    },
+    {
+      "File": "src/FDull/Workspace.fs",
+      "Owner": "FDull.Workspace.withWorkers",
+      "Kind": "type",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.ProcessStartInfo",
+      "Reason": "Starts a reused analysis worker with the --reuse argument, which selects its framed request loop, on the fixed process description the parent built; a single-use worker never gets the argument. The CLI regression proves lint and review report the same with either kind of worker."
+    },
+    {
+      "File": "src/FDull/WorkspaceEngine.fs",
+      "Owner": "FDull.WorkspaceEngine.analyze",
+      "Kind": "member",
+      "Identity": "FSharp.Compiler.Service, Version=43.12.201.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:FSharp.Compiler.CodeAnalysis.FSharpChecker.Create(Microsoft.FSharp.Core.FSharpOption{System.Int32},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{FSharp.Compiler.CodeAnalysis.LegacyReferenceResolver},Microsoft.FSharp.Core.FSharpOption{Microsoft.FSharp.Core.FSharpFunc{System.Tuple{System.String,System.DateTime},Microsoft.FSharp.Core.FSharpOption{System.Tuple{System.Object,System.IntPtr,System.Int32}}}},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{FSharp.Compiler.CodeAnalysis.DocumentSource},Microsoft.FSharp.Core.FSharpOption{System.Boolean},Microsoft.FSharp.Core.FSharpOption{FSharp.Compiler.CodeAnalysis.TransparentCompiler.CacheSizes})",
+      "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Each analysis creates its own compiler service, so a worker that serves several projects starts every one without the last one's compiler state."
+    },
+    {
+      "File": "src/FDull/WorkspaceEngine.fs",
+      "Owner": "FDull.WorkspaceEngine.analyze",
+      "Kind": "type",
+      "Identity": "FSharp.Compiler.Service, Version=43.12.201.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | FSharp.Compiler.CodeAnalysis.FSharpChecker",
+      "Reason": "Bounded workspace checker validates exact source/generated inventories and fingerprinted inputs before pinned FCS analysis. Each analysis creates its own compiler service, so a worker that serves several projects starts every one without the last one's compiler state."
+    },
+    {
+      "File": "src/FDull/WorkspaceEngine.fs",
+      "Owner": "FDull.WorkspaceEngine.compileForDiagnostics",
+      "Kind": "type",
+      "Identity": "FSharp.Compiler.Service, Version=43.12.201.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | FSharp.Compiler.CodeAnalysis.FSharpChecker",
+      "Reason": "Compiles every fingerprinted workspace project with pinned FCS into a private temporary output, on the compiler service its analysis created."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Collections.ArrayModule.ZeroCreate``1(System.Int32)",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Core.Operators.Checked.ToInt``1(Microsoft.FSharp.Core.FSharpFunc{``0,System.Int32},``0)",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Console, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Console.Error",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Console, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Console.In",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Console, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Console.Out",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.TextReader.ReadBlock(System.Char[],System.Int32,System.Int32)",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.TextReader.ReadLine",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.TextWriter.Flush",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.TextWriter.Write(System.String)",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.String.#ctor(System.Char[])",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Array.Length",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Environment.ProcessId",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "member",
+      "Identity": "System.Threading.Thread, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Threading.Thread.Sleep(System.Int32)",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "rule",
+      "Identity": "MUT001 | ",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "rule",
+      "Identity": "MUT001 | status",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "rule",
+      "Identity": "MUT002 | ",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "rule",
+      "Identity": "MUT009 | ",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "rule",
+      "Identity": "NULL001 | ",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.ProcessFixture/Program.fs",
+      "Owner": "FDull.ProcessFixture.Program.answer",
+      "Kind": "type",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | []",
+      "Reason": "Deliberate reused-worker fixture, run only beneath SafetyWorkers.supervise in tests: answers framed requests in turn and, as a request names, exits, hangs, answers out of form, reports a failure or writes to its error stream. The shipping graph forbids this project."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``reused workers leave reports unchanged``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.FactAttribute |  | unit",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --reuse-workers when one worker serves all three projects, that a run with several jobs completes, and that a repeated or valued option and verify with the option are usage errors."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``reused workers leave reports unchanged``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Contains(System.String,System.String)",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --reuse-workers when one worker serves all three projects, that a run with several jobs completes, and that a repeated or valued option and verify with the option are usage errors."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``reused workers leave reports unchanged``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal(System.String,System.String)",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --reuse-workers when one worker serves all three projects, that a run with several jobs completes, and that a repeated or valued option and verify with the option are usage errors."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``reused workers leave reports unchanged``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(``0,``0)",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --reuse-workers when one worker serves all three projects, that a run with several jobs completes, and that a repeated or valued option and verify with the option are usage errors."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``reused workers leave reports unchanged``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.True(System.Boolean,System.String)",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --reuse-workers when one worker serves all three projects, that a run with several jobs completes, and that a repeated or valued option and verify with the option are usage errors."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``reused workers leave reports unchanged``",
+      "Kind": "rule",
+      "Identity": "MUT009 | ",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --reuse-workers when one worker serves all three projects, that a run with several jobs completes, and that a repeated or valued option and verify with the option are usage errors."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``reused workers leave reports unchanged``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessOutput",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --reuse-workers when one worker serves all three projects, that a run with several jobs completes, and that a repeated or valued option and verify with the option are usage errors."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``reused workers leave reports unchanged``",
+      "Kind": "type",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Object",
+      "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --reuse-workers when one worker serves all three projects, that a run with several jobs completes, and that a repeated or valued option and verify with the option are usage errors."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.FactAttribute |  | unit",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Contains(System.String,System.String)",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Empty(System.Collections.IEnumerable)",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IAsyncEnumerable{``0})",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(``0,``0)",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Fail(System.String)",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.NotEqual``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IAsyncEnumerable{``0})",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.NotEqual``1(``0,``0)",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "rule",
+      "Identity": "MUT009 | ",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessLimits",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessOutput",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Collections.IEnumerable",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a reused worker answers requests in turn and a failed one is replaced``",
+      "Kind": "type",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Object",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: one process answers consecutive requests, a response carries its exit code and both texts, and a worker that exits, answers out of form, runs past its time budget or exceeds its working set fails the request, is stopped and is replaced."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.FactAttribute |  | unit",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.SafetyWorkers.serve(System.Int32,System.IO.TextReader,System.IO.TextWriter,Microsoft.FSharp.Core.FSharpFunc{System.String,FDull.SafetyProcessOutput})",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.StringReader.#ctor(System.String)",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.StringWriter.#ctor",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.StringWriter.ToString",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(``0,``0)",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "rule",
+      "Identity": "ERR009 | ",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "rule",
+      "Identity": "MUT009 | ",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.StringReader",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.StringWriter",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextReader",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "type",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.IO.TextWriter",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``a worker's loop answers each framed request and ends on one out of form``",
+      "Kind": "type",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Object",
+      "Reason": "Non-shipping regression of the worker's framed loop over in-memory streams: two requests answered in order, an empty input, and exit code 3 for a request over the limit, one cut short and a malformed count, after the earlier requests were answered."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``no worker outlives its last request and a worker's error stream is reported``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.FactAttribute |  | unit",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: the worker that answers the last expected request ends with it, a request beyond the count gets a process of its own, and text on a worker's error stream comes back apart from its responses."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``no worker outlives its last request and a worker's error stream is reported``",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Core.Operators.FailWith``1(System.String)",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: the worker that answers the last expected request ends with it, a request beyond the count gets a process of its own, and text on a worker's error stream comes back apart from its responses."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``no worker outlives its last request and a worker's error stream is reported``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IAsyncEnumerable{``0})",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: the worker that answers the last expected request ends with it, a request beyond the count gets a process of its own, and text on a worker's error stream comes back apart from its responses."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``no worker outlives its last request and a worker's error stream is reported``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(``0,``0)",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: the worker that answers the last expected request ends with it, a request beyond the count gets a process of its own, and text on a worker's error stream comes back apart from its responses."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``no worker outlives its last request and a worker's error stream is reported``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.NotEqual``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IAsyncEnumerable{``0})",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: the worker that answers the last expected request ends with it, a request beyond the count gets a process of its own, and text on a worker's error stream comes back apart from its responses."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``no worker outlives its last request and a worker's error stream is reported``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.NotEqual``1(``0,``0)",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: the worker that answers the last expected request ends with it, a request beyond the count gets a process of its own, and text on a worker's error stream comes back apart from its responses."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``no worker outlives its last request and a worker's error stream is reported``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessLimits",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: the worker that answers the last expected request ends with it, a request beyond the count gets a process of its own, and text on a worker's error stream comes back apart from its responses."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.``no worker outlives its last request and a worker's error stream is reported``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessOutput",
+      "Reason": "Non-shipping supervisor regression against the reuse fixture: the worker that answers the last expected request ends with it, a request beyond the count gets a process of its own, and text on a worker's error stream comes back apart from its responses."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.identity",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Core.Operators.FailWith``1(System.String)",
+      "Reason": "Non-shipping helper of the supervisor tests: sends the identity request and returns the identifier of the process that answered, and fails the test on any other response."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.identity",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessLimits",
+      "Reason": "Non-shipping helper of the supervisor tests: sends the identity request and returns the identifier of the process that answered, and fails the test on any other response."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.identity",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessOutput",
+      "Reason": "Non-shipping helper of the supervisor tests: sends the identity request and returns the identifier of the process that answered, and fails the test on any other response."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.SafetyWorkers.supervise``1(System.Int32,Microsoft.FSharp.Core.FSharpFunc{Microsoft.FSharp.Core.FSharpFunc{FDull.SafetyProcessLimits,Microsoft.FSharp.Core.FSharpFunc{System.Diagnostics.ProcessStartInfo,Microsoft.FSharp.Core.FSharpFunc{System.String,Microsoft.FSharp.Core.FSharpResult{FDull.SafetyProcessOutput,System.String}}}},``0})",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Diagnostics.ProcessStartInfo.#ctor(System.String)",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.ProcessStartInfo.ArgumentList",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.ProcessStartInfo.Environment",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "member",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Diagnostics.ProcessStartInfo.WorkingDirectory",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Collections.ObjectModel.Collection`1.Add(`0)",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.Path.Combine(System.String,System.String)",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.AppContext.BaseDirectory",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | P:System.Collections.Generic.IDictionary`2.Item(`0)",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "rule",
+      "Identity": "MUT002 | ",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessLimits",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyProcessOutput",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
+      "Owner": "FDull.Tests.SafetyWorkerTests.withReusedFixture",
+      "Kind": "type",
+      "Identity": "System.Diagnostics.Process, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.ProcessStartInfo",
+      "Reason": "Non-shipping supervisor fixture: starts the compiled process fixture in its reuse mode from the test's temporary directory through SafetyWorkers.supervise, and returns what the workers wrote to their error streams."
     }
   ],
   "Domains": [],
