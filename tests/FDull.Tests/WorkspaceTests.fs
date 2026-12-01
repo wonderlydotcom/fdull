@@ -387,7 +387,8 @@ module WorkspaceTests =
               ImportedBuildInputs = []
               Policy = { Path = policyFile; Digest = "whole" }
               PolicySlice = "policy"
-              TransparentCompiler = false }
+              TransparentCompiler = false
+              Compiled = None }
 
         let report =
             { Policy = "policy"

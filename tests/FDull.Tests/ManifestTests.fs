@@ -687,7 +687,10 @@ module ManifestTests =
                     |> List.map (fun (name, arguments) ->
                         let file = name.Replace(":", "") + ".params"
                         write execroot file (String.concat "\n" arguments + "\n")
-                        { Name = name; Arguments = under file })
+
+                        { Name = name
+                          Arguments = under file
+                          Assembly = None })
                   Files = [] }
 
             let export changed lib test project =
@@ -765,7 +768,8 @@ module ManifestTests =
                         { Version = 1
                           Projects =
                             [ { Name = ":Lib"
-                                Arguments = under "absent.params" } ]
+                                Arguments = under "absent.params"
+                                Assembly = None } ]
                           Files = [] }
                         ":Lib"
                 ))
@@ -814,7 +818,8 @@ module ManifestTests =
                 { Version = 1
                   Projects =
                     [ { Name = ":Lib"
-                        Arguments = "Lib.params" } ]
+                        Arguments = "Lib.params"
+                        Assembly = None } ]
                   Files = [ Path.Combine(root, "src/Lib.fs"); Path.Combine(root, "BUILD.bazel") ] }
 
             let read (text: string) =
@@ -822,6 +827,25 @@ module ManifestTests =
                 WorkspaceManifest.read file
 
             Assert.Equal(manifest, read (Codec.encode manifest))
+
+            // A project names its compiled assembly or leaves the property out.
+            Assert.Equal(
+                manifest,
+                read (
+                    "{\"Version\":1,\"Projects\":[{\"Name\":\":Lib\",\"Arguments\":\"Lib.params\"}],\"Files\":"
+                    + Codec.encode manifest.Files
+                    + "}"
+                )
+            )
+
+            let named =
+                { manifest with
+                    Projects =
+                        [ { Name = ":Lib"
+                            Arguments = "Lib.params"
+                            Assembly = Some "bin/Lib.dll" } ] }
+
+            Assert.Equal(named, read (Codec.encode named))
 
             Assert.Equal<string list>([ "BUILD.bazel"; "src/Lib.fs" ], WorkspaceManifest.inventory root manifest)
 
@@ -833,9 +857,18 @@ module ManifestTests =
                   { manifest with
                       Projects =
                           [ { Name = "Lib.fsproj"
-                              Arguments = "Lib.params" } ] }
+                              Arguments = "Lib.params"
+                              Assembly = None } ] }
                   { manifest with
-                      Projects = [ { Name = ":Lib"; Arguments = "" } ] }
+                      Projects =
+                          [ { Name = ":Lib"
+                              Arguments = ""
+                              Assembly = None } ] }
+                  { manifest with
+                      Projects =
+                          [ { Name = ":Lib"
+                              Arguments = "Lib.params"
+                              Assembly = Some " " } ] }
                   { manifest with Files = [ "" ] } ] do
                 rejects "BUILD003" (fun () -> read (Codec.encode changed) |> ignore)
 
@@ -892,6 +925,8 @@ module ManifestTests =
     /// what a Bazel build would: the library's compiled and reference assemblies, and the real
     /// FSharp.Core 10.0.100 and framework references. `out/manifest.json` spells every path in full;
     /// `out/relative/manifest.json` spells paths under the execution root relative to it, as Bazel does.
+    /// Beside each, `compiled.json`, `misnamed.json`, `absent.json` and `downgraded.json` name a
+    /// compiled assembly for one project.
     let private withWorkspace action =
         withDirectory (fun execroot ->
             let under (path: string) = Path.Combine(execroot, path)
@@ -953,32 +988,52 @@ module ManifestTests =
                     write execroot file (String.concat "\n" lines + "\n")
                     spell (under file)
 
-                let manifest: WorkspaceManifestDocument =
-                    { Version = 1
-                      Projects =
-                        [ { Name = ":Lib"
-                            Arguments =
-                              arguments
-                                  "Lib"
-                                  (rulesDotnetArguments
-                                      "library"
-                                      (spell libraryOutput)
-                                      "Lib"
-                                      (libraryReferences |> List.map spell)
-                                      [ spell (under versionFile); spell (under "pkg/src/Lib.fs") ]) }
-                          { Name = ":tests"
-                            Arguments =
-                              arguments
-                                  "tests"
-                                  (rulesDotnetArguments
-                                      "exe"
-                                      (spell (under "bazel-out/k8-opt/bin/pkg/tests/net10.0"))
-                                      "tests"
-                                      (testReferences |> List.map spell)
-                                      [ spell (under "pkg/tests/LibTests.fs"); spell (under sharedFile) ]) } ]
-                      Files = inventory |> List.map (fun file -> spell (under ("pkg/" + file))) }
+                let library (name: string) (extra: string list) =
+                    arguments
+                        name
+                        (rulesDotnetArguments
+                            "library"
+                            (spell libraryOutput)
+                            "Lib"
+                            (libraryReferences |> List.map spell)
+                            [ spell (under versionFile); spell (under "pkg/src/Lib.fs") ]
+                         @ extra)
 
-                write execroot (directory + "/manifest.json") (Codec.encode manifest)
+                let testOutput = spell (under "bazel-out/k8-opt/bin/pkg/tests/net10.0")
+
+                let tests =
+                    arguments
+                        "tests"
+                        (rulesDotnetArguments
+                            "exe"
+                            testOutput
+                            "tests"
+                            (testReferences |> List.map spell)
+                            [ spell (under "pkg/tests/LibTests.fs"); spell (under sharedFile) ])
+
+                let compiled = spell libraryOutput + "/Lib.dll"
+
+                // `manifest.json` names no assembly. Each of the others names one for one project: the
+                // library's own, the library's reference assembly, the assembly of the tests, which no
+                // build wrote, and the library's own beside arguments that keep FS3180 a warning.
+                for name, libraryArguments, libraryAssembly, testsAssembly in
+                    [ "manifest", library "Lib" [], None, None
+                      "compiled", library "Lib" [], Some compiled, None
+                      "misnamed", library "Lib" [], Some(spell libraryOutput + "/ref/Lib.dll"), None
+                      "absent", library "Lib" [], None, Some(testOutput + "/tests.dll")
+                      "downgraded", library "Lib.downgraded" [ "/warnaserror-:3180" ], Some compiled, None ] do
+                    let manifest: WorkspaceManifestDocument =
+                        { Version = 1
+                          Projects =
+                            [ { Name = ":Lib"
+                                Arguments = libraryArguments
+                                Assembly = libraryAssembly }
+                              { Name = ":tests"
+                                Arguments = tests
+                                Assembly = testsAssembly } ]
+                          Files = inventory |> List.map (fun file -> spell (under ("pkg/" + file))) }
+
+                    write execroot (directory + "/" + name + ".json") (Codec.encode manifest)
 
             action execroot)
 
@@ -1128,7 +1183,8 @@ module ManifestTests =
                     { Version = 1
                       Projects =
                         [ { Name = ":App"
-                            Arguments = Path.Combine(root, "App.params") } ]
+                            Arguments = Path.Combine(root, "App.params")
+                            Assembly = None } ]
                       Files = [ Path.Combine(root, "App.fs") ] })
 
             let report = Workspace.checkManifest root (Path.Combine(root, "manifest.json"))
@@ -1215,3 +1271,74 @@ module ManifestTests =
                 Assert.Equal(2, (lint [ repeated; "out/other.txt"; repeated; "out/other.txt" ]).ExitCode)
 
             Assert.False(File.Exists(Path.Combine(execroot, "out/other.txt"))))
+
+    /// Seed a closure over a mutable local into the library of the workspace at `root` and pin its new
+    /// fingerprint. The analysis reports the mutation, and only a full compile reports the capture as FS3180.
+    let private seedCapture (root: string) =
+        write
+            root
+            "src/Lib.fs"
+            "module Lib\n\nlet increment value = value + 1\n\nlet counter () =\n    let mutable count = 0\n\n    fun () ->\n        count <- count + 1\n        count\n"
+
+        save root policy
+
+    [<Fact>]
+    let ``a project the build compiled takes the build's result in place of the diagnostic compile`` () =
+        withWorkspace (fun execroot ->
+            let root = Path.Combine(execroot, "pkg")
+
+            let check (manifest: string) =
+                Workspace.checkManifest root (Path.Combine(execroot, manifest))
+
+            let rules (report: WorkspaceReport) =
+                report.Projects
+                |> List.collect _.Report.Diagnostics
+                |> List.map _.Rule
+                |> List.distinct
+                |> List.sort
+
+            // A clean workspace reports the same with the build's word as without it.
+            let passed = check "out/compiled.json"
+            Assert.Equal(0, passed.ExitCode)
+            Assert.Equal(check "out/manifest.json", passed)
+
+            // Without the build's word, the diagnostic compile reports the capture and blocks.
+            seedCapture root
+            let own = check "out/manifest.json"
+            Assert.Equal(3, own.ExitCode)
+            Assert.Equal<string list>([ "BUILD003"; "FS3180"; "MUT001"; "MUT002" ], rules own)
+
+            // With it, the capture is the build's to report. The fixture's assembly predates the seeded
+            // source, which a build action never sees: there the compile fails and the check does not start.
+            let vouched = check "out/compiled.json"
+            Assert.Equal(1, vouched.ExitCode)
+            Assert.Equal<string list>([ "MUT001"; "MUT002" ], rules vouched)
+
+            // A path in the manifest resolves against the working directory, as the argument files do.
+            // A path that led nowhere would block with exit code 3.
+            let relative =
+                run execroot [ cli; "lint"; "pkg"; "--manifest"; "out/relative/compiled.json" ]
+
+            Assert.Equal(1, relative.ExitCode)
+
+            // An invocation that keeps FS3180 a warning still gets the diagnostic compile.
+            let downgraded = check "out/downgraded.json"
+            Assert.Equal(1, downgraded.ExitCode)
+            Assert.Equal<string list>([ "FS3180"; "MUT001"; "MUT002" ], rules downgraded)
+
+            // The assembly is the file the invocation writes, and it exists.
+            let misnamed = check "out/misnamed.json"
+            Assert.Equal(3, misnamed.ExitCode)
+
+            Assert.Equal<string list>(
+                [ ":Lib: BUILD003: The build manifest names an assembly that the project's invocation does not write." ],
+                misnamed.Errors
+            )
+
+            let absent = check "out/absent.json"
+            Assert.Equal(3, absent.ExitCode)
+
+            Assert.Equal<string list>(
+                [ ":tests: BUILD003: The build manifest names an assembly that does not exist." ],
+                absent.Errors
+            ))

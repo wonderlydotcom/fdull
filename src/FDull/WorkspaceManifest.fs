@@ -2,11 +2,17 @@ namespace FDull
 
 open System
 open System.IO
+open System.Text.Json
+open System.Text.Json.Nodes
 open FDull.Transport
 
 /// One Bazel target of the workspace and the file that holds its compiler arguments, one per line,
-/// exactly as rules_dotnet passed them to the F# compiler.
-type WorkspaceManifestProject = { Name: string; Arguments: string }
+/// exactly as rules_dotnet passed them to the F# compiler. `Assembly`, when the build gives it, is the
+/// assembly the build compiled from those arguments: the build's word that the invocation compiled.
+type WorkspaceManifestProject =
+    { Name: string
+      Arguments: string
+      Assembly: string option }
 
 /// What a Bazel build tells FDull about one workspace: its F# targets, and the build system's
 /// inventory of every file in the workspace directory.
@@ -16,11 +22,13 @@ type WorkspaceManifestDocument =
       Files: string list }
 
 /// One manifest project's compiler arguments in the spellings `WorkspaceCompilerPolicy` knows, with
-/// absolute paths. `Sources` and `Flags` each keep the order of the argument file.
+/// absolute paths. `Sources` and `Flags` each keep the order of the argument file. `Assembly` is the
+/// full path of the assembly the manifest names for the project.
 type internal WorkspaceManifestArguments =
     { Project: string
       Sources: string list
-      Flags: string list }
+      Flags: string list
+      Assembly: string option }
 
 /// The Bazel front end. A manifest written by the build replaces the MSBuild export and the directory
 /// walk, neither of which can run in a sandbox that holds only declared inputs.
@@ -35,10 +43,29 @@ module WorkspaceManifest =
         if FileInfo(file).Length > limit then
             invalidOp ("BUILD003: A build-written file exceeds the supported size: " + file)
 
+    /// A project that leaves `Assembly` out names none. The codec reads a record only with every field.
+    let private decode (text: string) =
+        let json = JsonNode.Parse text |> External.required "workspace.manifest"
+
+        json.AsObject()["Projects"]
+        |> Option.ofObj
+        |> Option.filter (fun node -> node.GetValueKind() = JsonValueKind.Array)
+        |> Option.iter (fun node ->
+            node.AsArray()
+            |> Seq.choose Option.ofObj
+            |> Seq.filter (fun item -> item.GetValueKind() = JsonValueKind.Object)
+            |> Seq.iter (fun item ->
+                let project = item.AsObject()
+
+                if not (project.ContainsKey "Assembly") then
+                    project.Add("Assembly", JsonNode.Parse("null"))))
+
+        json.ToJsonString() |> Codec.decode<WorkspaceManifestDocument>
+
     /// Read a manifest and check its own shape. A relative path resolves against the working directory.
     let read (file: string) =
         bounded manifestBytes file
-        let manifest = File.ReadAllText file |> Codec.decode<WorkspaceManifestDocument>
+        let manifest = File.ReadAllText file |> decode
         let names = manifest.Projects |> List.map _.Name
 
         if manifest.Version <> 1 then
@@ -53,6 +80,12 @@ module WorkspaceManifest =
                |> List.exists (fun project -> String.IsNullOrWhiteSpace project.Arguments)
         then
             invalidOp "BUILD003: The build manifest must name 1 to 128 distinct targets, each with an argument file."
+
+        if
+            manifest.Projects
+            |> List.exists (fun project -> project.Assembly |> Option.exists String.IsNullOrWhiteSpace)
+        then
+            invalidOp "BUILD003: The build manifest names a blank assembly."
 
         if
             manifest.Files.Length > inventoryCount
@@ -168,7 +201,8 @@ module WorkspaceManifest =
                     |> List.choose (fun argument ->
                         match argument with
                         | Flag flag -> Some flag
-                        | Source _ -> None) })
+                        | Source _ -> None)
+                  Assembly = project.Assembly |> Option.map (fun file -> Path.GetFullPath(file, directory)) })
 
         let written = projects |> List.collect (fun project -> outputs project.Flags)
 

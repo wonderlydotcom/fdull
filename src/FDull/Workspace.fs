@@ -328,6 +328,18 @@ module Workspace =
                       ProjectReferences = WorkspaceManifest.projectReferences all project
                       ImportedBuildInputs = [] }
 
+    /// The assembly a manifest says the build compiled from one project's invocation, pinned to its
+    /// bytes. It is the file the invocation writes, and it exists: a build that names it gives it to
+    /// the check as an input, which a failed compile cannot do.
+    let private manifestAssembly (project: WorkspaceManifestArguments) =
+        match project.Assembly with
+        | None -> Ok None
+        | Some assembly when not (List.contains ("-o:" + assembly) project.Flags) ->
+            Error "BUILD003: The build manifest names an assembly that the project's invocation does not write."
+        | Some assembly when not (File.Exists assembly) ->
+            Error "BUILD003: The build manifest names an assembly that does not exist."
+        | Some assembly -> Ok(Some(input assembly))
+
     /// Read the manifest and every argument file it names once, so the audit and each project's
     /// invocation use one snapshot. Any unreadable or malformed part blocks the run as BUILD003.
     let private manifestBuild (root: string) (file: string) =
@@ -357,6 +369,16 @@ module Workspace =
             match arguments |> List.tryFind (fun item -> item.Project = project) with
             | Some item -> manifestInvocation root policy arguments item
             | None -> Error "BUILD003: The build manifest does not name the project."
+
+    /// The assembly the build compiled from the project's invocation, when a manifest names one.
+    let private compiled build project =
+        match build with
+        | Projects -> Ok None
+        | Manifest(_, arguments) ->
+            arguments
+            |> List.tryFind (fun item -> item.Project = project)
+            |> Option.map manifestAssembly
+            |> Option.defaultValue (Ok None)
 
     /// The runtime a Bazel check runs its worker on: the one this process runs on. A Bazel toolchain
     /// carries one runtime, and the worker's own configuration pins another. The runtime directory is
@@ -512,7 +534,8 @@ module Workspace =
           ImportedBuildInputs = importedBuildInputs
           Policy = pin
           PolicySlice = WorkspaceSlice.digest project document
-          TransparentCompiler = false }
+          TransparentCompiler = false
+          Compiled = None }
 
     /// Trust a worker response only after it matches the request and passes protocol validation.
     let private accept
@@ -545,6 +568,7 @@ module Workspace =
                @ request.References
                @ request.BuildInputs
                @ request.ImportedBuildInputs
+               @ Option.toList request.Compiled
                |> List.exists (fun expected -> input expected.Path <> expected)
         then
             Error "BUILD004: The workspace worker report differs from its requested inputs."
@@ -675,10 +699,12 @@ module Workspace =
         let exported = clock.ElapsedMilliseconds
 
         let result, worker =
-            match invocation with
-            | Error error -> Error error, 0L
-            | Ok invocation ->
-                requestFrom root project (document, pin) invocation
+            match invocation, compiled build project with
+            | Error error, _
+            | _, Error error -> Error error, 0L
+            | Ok invocation, Ok assembly ->
+                { requestFrom root project (document, pin) invocation with
+                    Compiled = assembly }
                 |> analyzeTimed options (workerRuntime build) advisory document
 
         result,

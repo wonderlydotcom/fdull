@@ -23,6 +23,10 @@ type WorkspaceRequest =
         PolicySlice: string
         /// Check with the compiler service's transparent compiler in place of its background compiler.
         TransparentCompiler: bool
+        /// The assembly a Bazel build compiled from exactly these arguments, when its manifest names
+        /// one. The build ran with every warning an error, so the worker takes its result in place of
+        /// the private diagnostic compile, unless the arguments keep a warning from being an error.
+        Compiled: SafetyInput option
     }
 
 type WorkspaceProjectReport =
@@ -296,6 +300,7 @@ module WorkspaceEngine =
                 @ request.References
                 @ request.BuildInputs
                 @ request.ImportedBuildInputs
+                @ Option.toList request.Compiled
 
             let unchanged () =
                 allInputs
@@ -322,6 +327,19 @@ module WorkspaceEngine =
 
             if WorkspaceSlice.digest project document <> request.PolicySlice then
                 invalidOp "BUILD004: Worker policy slice differs from the requested slice."
+
+            // A build that names the project's assembly has run this invocation to its end. The compiler
+            // policy requires every warning to be an error, so that compile reported none: the private
+            // diagnostic compile would find nothing. An invocation that keeps a warning as a warning
+            // still needs the pass, which tells an authored warning from the task builder's.
+            let compiledByBuild =
+                match request.Compiled with
+                | None -> false
+                | Some assembly when bazel && List.contains ("-o:" + assembly.Path) request.Arguments ->
+                    request.Arguments
+                    |> List.forall (fun argument ->
+                        not (argument.StartsWith("--warnaserror-", StringComparison.Ordinal)))
+                | Some _ -> invalidOp "BUILD004: The compiled assembly is not the output of the exported invocation."
 
             let policy =
                 if whole then
@@ -495,7 +513,7 @@ module WorkspaceEngine =
                 then
                     emitCompiler diagnostic diagnostic.Range
 
-            let compileFailed =
+            let diagnosticCompileFailed () =
                 let compilerDiagnostics, failure, artifact =
                     compileForDiagnostics budget request files
 
@@ -534,6 +552,8 @@ module WorkspaceEngine =
                 || not artifact
                 || (compilerDiagnostics
                     |> Array.exists (fun diagnostic -> diagnostic.Severity = FSharpDiagnosticSeverity.Error))
+
+            let compileFailed = not compiledByBuild && diagnosticCompileFailed ()
 
             if
                 result.HasCriticalErrors

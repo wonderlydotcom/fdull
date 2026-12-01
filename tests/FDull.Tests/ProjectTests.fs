@@ -1250,6 +1250,15 @@ module ProjectTests =
 
                 Assert.False(mismatch.Report.Complete)
                 Assert.Contains(mismatch.Report.Diagnostics, fun diagnostic -> diagnostic.Rule = "BUILD004")
+
+                // Only a Bazel build vouches for a compile: an MSBuild request that names an assembly is refused.
+                let vouched =
+                    WorkspaceEngine.check
+                        { fst appAfter with
+                            Compiled = Some (fst appAfter).Policy }
+
+                Assert.False(vouched.Report.Complete)
+                Assert.Contains(vouched.Report.Diagnostics, fun diagnostic -> diagnostic.Rule = "BUILD004")
             | _ -> failwith "Each policy analyzes the three fixture projects.")
 
     let private projectNames = [ "Other.fsproj"; "Shared.fsproj"; "App.fsproj" ]
