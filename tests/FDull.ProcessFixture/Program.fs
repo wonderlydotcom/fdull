@@ -6,8 +6,50 @@ open System.Threading
 
 /// Deliberate process failures, invoked only by the bounded supervisor tests.
 module Program =
+    /// Answer requests in turn, in the form a pooled worker speaks: a request is a line with its
+    /// character count and then the text; a response is a line with an exit code and the character
+    /// counts of an output and an error text, then both texts. The request names what happens.
+    let private answer () =
+        let respond (code: int) (output: string) (error: string) =
+            Console.Out.Write(
+                string code
+                + " "
+                + string output.Length
+                + " "
+                + string error.Length
+                + "\n"
+                + output
+                + error
+            )
+
+            Console.Out.Flush()
+
+        let mutable status = None
+
+        while status.IsNone do
+            match Console.In.ReadLine() with
+            | null -> status <- Some 0
+            | header ->
+                let buffer = Array.zeroCreate<char> (int header)
+                Console.In.ReadBlock(buffer, 0, buffer.Length) |> ignore
+
+                match String buffer with
+                | "exit" -> status <- Some 17
+                | "hang" -> Thread.Sleep 30000
+                | "garbled" ->
+                    Console.Out.Write "not a response\n"
+                    Console.Out.Flush()
+                | "error" -> respond 3 "" "deliberate request failure"
+                | "noise" ->
+                    Console.Error.Write "deliberate noise"
+                    respond 0 (string Environment.ProcessId) ""
+                | _ -> respond 0 (string Environment.ProcessId) ""
+
+        status |> Option.defaultValue 2
+
     let private exercise mode =
         match mode with
+        | "reuse" -> answer ()
         | "timeout" ->
             Thread.Sleep 30000
             0

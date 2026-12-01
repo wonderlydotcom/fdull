@@ -121,24 +121,14 @@ module WorkspaceProtocol =
             Ok()
 
 module WorkspaceEngine =
-    /// The compiler service a request asks for: the background compiler, or the transparent compiler
-    /// when the request opts in. A process creates only the ones it uses.
-    let private checker =
-        let create transparent =
-            lazy (FSharpChecker.Create(keepAssemblyContents = true, useTransparentCompiler = transparent))
-
-        let background = create false
-        let transparent = create true
-
-        fun (request: WorkspaceRequest) ->
-            if request.TransparentCompiler then
-                transparent.Value
-            else
-                background.Value
-
     /// Compile the exact source/reference invocation into a private temporary
     /// output. ParseAndCheckProject does not report every compiler diagnostic.
-    let private compileForDiagnostics (budget: SafetyBudget) (request: WorkspaceRequest) files =
+    let private compileForDiagnostics
+        (checker: FSharpChecker)
+        (budget: SafetyBudget)
+        (request: WorkspaceRequest)
+        files
+        =
         let outputs =
             request.Arguments
             |> List.choose (fun argument ->
@@ -201,7 +191,7 @@ module WorkspaceEngine =
                 let command = [ "fsc.exe" ] @ arguments @ manifest @ files |> List.toArray
 
                 let diagnostics, failure =
-                    (checker request).Compile command
+                    checker.Compile command
                     |> fun work -> Async.RunSynchronously(work, budget.RemainingMilliseconds)
 
                 diagnostics, failure, File.Exists destination
@@ -212,6 +202,12 @@ module WorkspaceEngine =
     let private analyze advisory whole (request: WorkspaceRequest) =
         let budget =
             SafetyBudget(maximumSteps = 2000000, maximumDepth = 512, milliseconds = 180000)
+
+        // The compiler service the request asks for: the background compiler, or the transparent
+        // compiler when the request opts in. Each analysis has its own, so a worker that serves several
+        // projects starts every one with none of the last one's compiler state.
+        let checker =
+            FSharpChecker.Create(keepAssemblyContents = true, useTransparentCompiler = request.TransparentCompiler)
 
         let diagnostics = ResizeArray<SafetyDiagnostic>()
         let mutable complete = false
@@ -434,13 +430,13 @@ module WorkspaceEngine =
             let files = request.Sources |> List.map _.Path
 
             let options =
-                (checker request).GetProjectOptionsFromCommandLineArgs(request.Project, List.toArray request.Arguments)
+                checker.GetProjectOptionsFromCommandLineArgs(request.Project, List.toArray request.Arguments)
 
             let options =
                 { options with
                     SourceFiles = List.toArray files }
 
-            let parsing, errors = (checker request).GetParsingOptionsFromProjectOptions options
+            let parsing, errors = checker.GetParsingOptionsFromProjectOptions options
 
             if not errors.IsEmpty then
                 invalidOp "Incomplete project compiler options."
@@ -453,7 +449,7 @@ module WorkspaceEngine =
                     let source = File.ReadAllText file
 
                     let parsed =
-                        (checker request).ParseFile(file, SourceText.ofString source, parsing)
+                        checker.ParseFile(file, SourceText.ofString source, parsing)
                         |> fun work -> Async.RunSynchronously(work, budget.RemainingMilliseconds)
 
                     let inspect =
@@ -464,7 +460,7 @@ module WorkspaceEngine =
                 |> Map.ofList
 
             let result =
-                (checker request).ParseAndCheckProject options
+                checker.ParseAndCheckProject options
                 |> fun work -> Async.RunSynchronously(work, budget.RemainingMilliseconds)
 
             let resolved, observed, explain =
@@ -515,7 +511,7 @@ module WorkspaceEngine =
 
             let diagnosticCompileFailed () =
                 let compilerDiagnostics, failure, artifact =
-                    compileForDiagnostics budget request files
+                    compileForDiagnostics checker budget request files
 
                 for diagnostic in compilerDiagnostics do
                     if

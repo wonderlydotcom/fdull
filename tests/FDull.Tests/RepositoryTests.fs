@@ -1413,7 +1413,8 @@ module RepositoryTests =
                         { Jobs = 1
                           Cache = true
                           MemoryMiB = 512
-                          TransparentCompiler = false }
+                          TransparentCompiler = false
+                          ReuseWorkers = false }
                         root
                         All
 
