@@ -130,7 +130,8 @@ module SafetyTests =
               ImportedBuildInputs = []
               Policy = input policyPath
               PolicySlice = WorkspaceSlice.digest "Fixture.fsproj" policy
-              TransparentCompiler = false }
+              TransparentCompiler = false
+              Compiled = None }
 
         let manifest = if target = "exe" then [ "--nowin32manifest" ] else []
 
@@ -418,7 +419,8 @@ module SafetyTests =
                   ImportedBuildInputs = []
                   Policy = input policyPath
                   PolicySlice = WorkspaceSlice.digest "Fixture.fsproj" policy
-                  TransparentCompiler = false }
+                  TransparentCompiler = false
+                  Compiled = None }
 
             (WorkspaceEngine.check request).Report
 

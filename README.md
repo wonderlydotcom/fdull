@@ -44,7 +44,8 @@ FSharp.Core 10.0.100. An MSBuild workspace still builds for `net10.0` alone.
 
 Projects affected by the pinned compiler's task-builder FS3180 warning may set
 `WarningsNotAsErrors` to **3180**. FDull accepts only that exact downgrade and
-performs a private compiler pass for every workspace project. It permits the
+performs a private compiler pass for every workspace project, apart from a
+target that a Bazel build has compiled (see **Bazel workspaces**). It permits the
 known optimizer warning for `awaiter` at the compiler's `unknown(1,1)` location
 only when 3180 is opted in. It also excludes FS3186 warnings from that private
 pass for the compiler defect explained below. Other compiler warnings and all
@@ -454,7 +455,8 @@ the package:
   "Projects": [
     {
       "Name": ":Billing",
-      "Arguments": "bazel-out/<configuration>/bin/libs/billing/Billing.fdull.params"
+      "Arguments": "bazel-out/<configuration>/bin/libs/billing/Billing.fdull.params",
+      "Assembly": "bazel-out/<configuration>/bin/libs/billing/Billing/net10.0/Billing.dll"
     }
   ],
   "Files": [
@@ -470,9 +472,26 @@ the package, as `glob(["**"])` gives it, and replaces FDull's directory walk.
 Each entry must lie inside `<root>`. FDull uses only the names in `Files`, so
 those files need not be inputs of the action. The action does need the
 manifest, the argument files, `fdull.json`, every file the policy pins in
-`Sources` and `Inputs`, every source the compiler received and every reference
-assembly. A malformed manifest, an unknown version or an unreadable argument
-file blocks the run with BUILD003.
+`Sources` and `Inputs`, every source the compiler received, every reference
+assembly and each assembly the manifest names. A malformed manifest, an unknown
+version or an unreadable argument file blocks the run with BUILD003.
+
+`Assembly` is optional. It names the assembly the build compiled from the
+target's arguments. A build that names it passes the file to the action as an
+input, so the action starts only after that compile succeeded. The compiler
+policy makes every warning an error, so a compile that succeeded reported none,
+and FDull leaves out its private compiler pass for the target. FDull still runs
+its type check and every rule on its pinned compiler service. The diagnostics
+that only a full compile reports, such as FS3180, then come from the build's
+compiler, which may be a newer version than the pinned one.
+
+- The file must be the one the target's `--out:` argument writes, and it must
+  exist. Otherwise the target blocks with BUILD003.
+- A target whose arguments hold `/warnaserror-:3180` keeps the private pass,
+  because FDull has to tell an authored FS3180 from the task builder's.
+- A target without `Assembly` keeps the private pass.
+- Run by hand against an assembly older than the sources, FDull cannot see the
+  difference. Name an assembly only from a build action that takes it as an input.
 
 The audit applies the rules of an MSBuild workspace to that inventory, and tests
 nothing for existence on disk:

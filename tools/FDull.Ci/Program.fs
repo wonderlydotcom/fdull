@@ -361,7 +361,8 @@ module Program =
                     { Version = 1
                       Projects =
                         [ { Name = ":lib"
-                            Arguments = "lib.params" } ]
+                            Arguments = "lib.params"
+                            Assembly = None } ]
                       Files = [ "pkg/BUILD.bazel"; "pkg/Lib.fs"; "pkg/fdull.json" ] })
 
             // Review the source's fingerprint, then lint exactly as a Bazel action launches the tool.
