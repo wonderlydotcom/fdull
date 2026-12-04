@@ -174,6 +174,10 @@ module WorkspaceTests =
     [<InlineData("capture-pure", "BUILD005")>]
     [<InlineData("capture-malformed", "BUILD005")>]
     [<InlineData("capture-effect", "BUILD005")>]
+    [<InlineData("warning-required", "BUILD005")>]
+    [<InlineData("warning-incomplete-match", "BUILD005")>]
+    [<InlineData("warning-owner", "BUILD005")>]
+    [<InlineData("warning-spelling", "BUILD005")>]
     let ``policy and inventory drift cannot certify a workspace`` mutation expected =
         withPolicy (fun directory policy ->
             let save changed =
@@ -286,6 +290,28 @@ module WorkspaceTests =
                 save
                     { policy with
                         Capabilities = entry "PURE" :: entry "ADAPTER" :: policy.Capabilities }
+            | "warning-required"
+            | "warning-incomplete-match"
+            | "warning-owner"
+            | "warning-spelling" ->
+                let entry =
+                    { File = "src/FDull/SafetyRules.fs"
+                      Owner =
+                        if mutation = "warning-owner" then
+                            "FDull.SafetyRules.all"
+                        else
+                            "<file>"
+                      Kind = "warning"
+                      Identity =
+                        if mutation = "warning-required" then "3579"
+                        elif mutation = "warning-incomplete-match" then "25"
+                        elif mutation = "warning-spelling" then "FS0057"
+                        else "57"
+                      Reason = "A warning grant names one file and a warning the compiler preset does not require." }
+
+                save
+                    { policy with
+                        Capabilities = entry :: policy.Capabilities }
             | _ -> failwith "Unknown workspace mutation fixture."
 
             match Workspace.validatePolicy directory with

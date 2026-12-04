@@ -7,7 +7,7 @@ effects, controlled domain construction, explicit union cases and observed
 results. It uses FSharp.Compiler.Service to inspect resolved symbols and types,
 as well as source syntax. Aliases and nested payloads do not escape the checks.
 
-This is a strict, experimental **0.3.0-preview.6** release for teams that want a
+This is a strict, experimental **0.3.0-preview.7** release for teams that want a
 small approved vocabulary and reviewable exceptions. It is not a new language
 or a proof that a program is safe.
 
@@ -55,7 +55,8 @@ For executables, the private diagnostic pass omits the Windows manifest, which
 FCS otherwise tries to load from the runtime directory. The SDK build still
 produces its normal manifest and remains part of verification.
 The default compiler preset remains strict; `--nowarn` and other warning
-downgrades remain unsupported.
+downgrades remain unsupported. A `#nowarn` line in a source file needs a reviewed
+`warning` entry, described under **Policy and review**.
 
 The FS3180 warning shape is a compatibility allowance, not proof of task provenance:
 an imported inline helper can produce the same diagnostic. Included projects
@@ -99,7 +100,7 @@ Install locally in a repository:
 
 ```sh
 dotnet new tool-manifest
-dotnet tool install FDull.Tool --version 0.3.0-preview.6
+dotnet tool install FDull.Tool --version 0.3.0-preview.7
 ```
 
 Pin `global.json`:
@@ -614,6 +615,34 @@ new explicit review. Old permissions containing generated field names become
 unused; review the new `capture` findings and replace those entries intentionally.
 FDull never migrates or generates permissions automatically.
 
+FDull refuses authored compiler directives with BUILD001. A policy can grant one
+form: the whole line `#nowarn "<number>"`, for one warning in one file. Each
+warning needs its own entry and its own line. The entry has `Kind: "warning"`,
+`Owner: "<file>"` and the warning number as its `Identity`, in decimal with no
+`FS` prefix or leading zero. A file that calls an API marked
+`[Experimental]`, which F# reports as FS0057, can carry this reviewed entry:
+
+```json
+{
+  "File": "src/Vendor/Client.fs",
+  "Owner": "<file>",
+  "Kind": "warning",
+  "Identity": "57",
+  "Reason": "The vendor SDK marks this API experimental; the adapter's calls into it stay under exact member review."
+}
+```
+
+Language version 10.0 applies the directive from its line to the end of its
+file, so the grant reaches no other file. `review` reports an ungranted
+directive as a `warning` item with the `File`, `Owner` and `Identity` to add,
+and `lint` and `verify` fail an entry whose directive is gone as unused. Every
+other directive stays refused: `#warnon`, `#if`, `#line`, a `#nowarn` that names
+two warnings or carries a comment, and any other spelling of the number. No
+entry can grant a warning that the compiler preset requires: one in its
+`--warnon` list, FS0025 (incomplete matches), or a nullness warning that
+`--checknulls+` reports (FS3261 to FS3265). The directive stays a BUILD001
+finding, and a policy that grants such a warning fails with BUILD005.
+
 `DataContracts` provides an optional, reviewed data vocabulary for a consuming
 project. An exact external F# record or union can be admitted once and then used
 by any declaration in that project, including newly extracted helpers. Existing
@@ -916,8 +945,9 @@ permission. Use an approved combinator, or isolate it in a named helper and revi
 that declaration's `profile` permission for `PURE_HELPER` and its exact `member`
 permission. `PURE_HELPER` alone does not approve the fold. In an `ADAPTER`, the
 fold is eligible for exact `member` contract review in that declaration. Type
-permissions, API permissions, rule/capture exceptions, and `Constructors` entries
-remain separate; the guidance explains which one applies to the emitted finding.
+permissions, API permissions, rule/capture exceptions, warning grants and
+`Constructors` entries remain separate; the guidance explains which one applies
+to the emitted finding.
 
 Unlike `lint`, `review` can examine authored source whose reviewed fingerprint is
 stale. It lists changed files, reviewed/current hashes and existing contracts that
@@ -957,7 +987,7 @@ For live editor feedback in FsAutocomplete/Ionide, reference the analyzer as a
 development dependency in each checked project:
 
 ```xml
-<PackageReference Include="FDull.Analyzers" Version="0.3.0-preview.6"
+<PackageReference Include="FDull.Analyzers" Version="0.3.0-preview.7"
                   PrivateAssets="All" IncludeAssets="analyzers" />
 ```
 
@@ -967,7 +997,7 @@ fingerprints, builds or policy capabilities. `fdull verify` remains the complete
 repository gate. Analyzer suppression comments are themselves FDull violations
 and do not affect the authoritative CLI.
 
-Reference `FDull` version `0.3.0-preview.6` to consume `SafetyDiagnostic`,
+Reference `FDull` version `0.3.0-preview.7` to consume `SafetyDiagnostic`,
 `SafetyReport`, workspace policy types and `SafetyEngine.check`. The in-process
 engine accepts ordered, fingerprinted source/reference inputs. Hosts must enforce
 process limits themselves; the library package does not install a worker beside

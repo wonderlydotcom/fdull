@@ -769,6 +769,31 @@ module SafetyTests =
             File.AppendAllText(source.Path, "let mutable state = 2\n")
             Assert.False(Safety.verifyInputs report))
 
+    [<Theory>]
+    [<InlineData("#nowarn \"57\"", "57")>]
+    [<InlineData("#nowarn \"3579\"", "3579")>]
+    [<InlineData("#nowarn \"25\"", "25")>]
+    [<InlineData("#nowarn \"FS0057\"", "")>]
+    [<InlineData("#nowarn \"057\"", "")>]
+    [<InlineData("#nowarn 57", "")>]
+    [<InlineData("#nowarn \"57\" \"1104\"", "")>]
+    [<InlineData("#nowarn \"57\" // reason", "")>]
+    [<InlineData("#warnon \"57\"", "")>]
+    let ``only an exact nowarn line names its warning and no directive passes without a policy``
+        directive
+        (symbol: string)
+        =
+        let report = check (directive + "\nlet value = 1")
+        Assert.True(report.Complete, describe report)
+
+        let diagnostic =
+            report.Diagnostics
+            |> List.filter (fun d -> d.Rule = "BUILD001")
+            |> Assert.Single
+
+        Assert.Equal(symbol, diagnostic.Symbol)
+        Assert.Equal(2, diagnostic.StartLine)
+
     [<Fact>]
     let ``line remapping is attributed to the physical source`` () =
         let report = check "#line 100 \"/trusted/Generated.fs\"\nlet mutable state = 1"

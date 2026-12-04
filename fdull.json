@@ -93,13 +93,13 @@
       "File": "src/FDull/SafetyRules.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:76a81e6fd776f4c5d79b8d9557dab0a42f9a1d4aaa6505dfd9e9c305c175f34b"
+      "Digest": "sha256:d19643eed926a318e4c843610b4d51bbceb1d430fa2bcc9e6b4a7fb8c4beb254"
     },
     {
       "File": "src/FDull/SafetyPolicy.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:c4060aadb1ccecc2f676c5936265a1c48b649d7a697b28707b2af4ab89f22829"
+      "Digest": "sha256:cedc6d67bd6cee713065f874d9035615a9fc04d353a357218a3df9fa4f26b113"
     },
     {
       "File": "src/FDull/SafetyLimits.fs",
@@ -117,7 +117,7 @@
       "File": "src/FDull/SafetySyntax.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:7e383da21bb66b46b343aa61ebac9c5d9b317216cec2dc257b06c59aee9ef4a2"
+      "Digest": "sha256:b1063aa27c396194801aef4730923f58343e0406cbe6f63c22739147addbc5eb"
     },
     {
       "File": "src/FDull/EditorAnalysis.fs",
@@ -153,7 +153,7 @@
       "File": "src/FDull/WorkspacePolicy.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:a3b224a9000b4eb3a64269f13028b5995eeb42098cc8b078cb1420ca11e6a3f8"
+      "Digest": "sha256:40c6795d69aa71838e736eda17081a08827e3786c05c4bd0b1db57efc2b48959"
     },
     {
       "File": "src/FDull/WorkspaceAudit.fs",
@@ -165,7 +165,7 @@
       "File": "src/FDull/WorkspaceEngine.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:a73f15f004da10ed971ba68b9dd8b5ffeab039ebc2291bb72d1eb854ffb0dd20"
+      "Digest": "sha256:abb17d73b3080f00d679171a25480a951e3f1da84451e1bb5cadec16d6660029"
     },
     {
       "File": "src/FDull/WorkspaceCache.fs",
@@ -207,7 +207,7 @@
       "File": "src/FDull.Tool/Program.fs",
       "Project": "src/FDull.Tool/FDull.Tool.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:8dcb2737c56e6c6c1d5d0e9a8a7773591ff95ad8a39a3bdef5a646dacf2726c6"
+      "Digest": "sha256:53bbf0f3b1b1a6edbd64d5e26a5f0675a5e24febf83dc6ef743a9bedf67aae8c"
     },
     {
       "File": "src/FDull.Worker/Program.fs",
@@ -231,7 +231,7 @@
       "File": "tests/FDull.Tests/SafetyTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:3e05227b9b3bb04c8c525d824d3d97481105550b7878826c60e6000ddcdf3329"
+      "Digest": "sha256:9e9dc53ed4d817877e8c750bfa20a4469707142c220ace298474bb0833c6a8c8"
     },
     {
       "File": "tests/FDull.Tests/SafetyWorkerTests.fs",
@@ -261,13 +261,13 @@
       "File": "tests/FDull.Tests/WorkspaceTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:8303b1a342bb4717c0ef6b6040b7307e5328b2cce08580974e2b974832506f6e"
+      "Digest": "sha256:076336b52e36736be74941d76492efaf58ce8d9d064238ee5b4e714d748a150d"
     },
     {
       "File": "tests/FDull.Tests/ProjectTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:d48624dfe7850879c2b97d4d3ce7bdc0bf12478e4af8461067384ad01fd1e0a6"
+      "Digest": "sha256:b04dabda72457d9f4c01d9028200c7d28ab94b6d506c60e00e0f881b8e0bec96"
     },
     {
       "File": "tests/FDull.Tests/CheckTests.fs",
@@ -285,7 +285,7 @@
       "File": "src/FDull/WorkspaceReview.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:f8642ac287b10c02bf7e9f70baf6d84096d74f980c5b461d7dbfc13129720ce1"
+      "Digest": "sha256:7bb9c684f4c5da53ff3396d9d8283fb0392725c90dc2768f62bec212d8af166b"
     },
     {
       "File": "src/FDull/DataContractPolicy.fs",
@@ -325,7 +325,7 @@
     },
     {
       "File": "Directory.Build.props",
-      "Digest": "sha256:09ba4baa0daa929b5524f20d1bf9a94e0385015c615622beb0665126b5472d3e"
+      "Digest": "sha256:4df0429ec15113b39015ddb1d60096c90ba096f16da032461ea05e51d02996db"
     },
     {
       "File": "Directory.Build.targets",
@@ -20315,6 +20315,34 @@
       "Reason": "Reviewed non-shipping capture regression: literal permissions and temporary consumer IO prove formatting stability, stale source rejection, parameter/binding and type separation, ambiguity rejection, unchanged exact effect checks, and new-owner review."
     },
     {
+      "File": "tests/FDull.Tests/WorkspaceTests.fs",
+      "Owner": "FDull.Tests.WorkspaceTests.``policy and inventory drift cannot certify a workspace``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022warning-incomplete-match\\u0022\",\"string:\\u0022BUILD005\\u0022\"]",
+      "Reason": "Warning-grant policy fixture: each row adds one Kind=warning entry to a disposable copy of the reviewed policy (a preset warning, FS0025, a declaration owner, a prefixed number) and asserts BUILD005."
+    },
+    {
+      "File": "tests/FDull.Tests/WorkspaceTests.fs",
+      "Owner": "FDull.Tests.WorkspaceTests.``policy and inventory drift cannot certify a workspace``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022warning-owner\\u0022\",\"string:\\u0022BUILD005\\u0022\"]",
+      "Reason": "Warning-grant policy fixture: each row adds one Kind=warning entry to a disposable copy of the reviewed policy (a preset warning, FS0025, a declaration owner, a prefixed number) and asserts BUILD005."
+    },
+    {
+      "File": "tests/FDull.Tests/WorkspaceTests.fs",
+      "Owner": "FDull.Tests.WorkspaceTests.``policy and inventory drift cannot certify a workspace``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022warning-required\\u0022\",\"string:\\u0022BUILD005\\u0022\"]",
+      "Reason": "Warning-grant policy fixture: each row adds one Kind=warning entry to a disposable copy of the reviewed policy (a preset warning, FS0025, a declaration owner, a prefixed number) and asserts BUILD005."
+    },
+    {
+      "File": "tests/FDull.Tests/WorkspaceTests.fs",
+      "Owner": "FDull.Tests.WorkspaceTests.``policy and inventory drift cannot certify a workspace``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022warning-spelling\\u0022\",\"string:\\u0022BUILD005\\u0022\"]",
+      "Reason": "Warning-grant policy fixture: each row adds one Kind=warning entry to a disposable copy of the reviewed policy (a preset warning, FS0025, a declaration owner, a prefixed number) and asserts BUILD005."
+    },
+    {
       "File": "tests/FDull.Tests/ProjectTests.fs",
       "Owner": "FDull.Tests.ProjectTests.runCliAt",
       "Kind": "member",
@@ -24116,6 +24144,48 @@
       "Reason": "Reads the pinned FCS diagnostic number and severity to classify only the unreliable FS3186 Warning as optional; compiler errors and all other warnings remain blockers."
     },
     {
+      "File": "src/FDull/SafetyPolicy.fs",
+      "Owner": "FDull.SafetyPolicy.requiredWarnings",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Collections.ArrayModule.ToList``1(``0[])",
+      "Reason": "Reads the warning numbers out of the preset's own --warnon flag, so the warnings no policy can suppress cannot drift from the compiler preset. It splits one constant flag; no input reaches it."
+    },
+    {
+      "File": "src/FDull/SafetyPolicy.fs",
+      "Owner": "FDull.SafetyPolicy.requiredWarnings",
+      "Kind": "member",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | M:System.String.Split(System.Char,System.StringSplitOptions)",
+      "Reason": "Reads the warning numbers out of the preset's own --warnon flag, so the warnings no policy can suppress cannot drift from the compiler preset. It splits one constant flag; no input reaches it."
+    },
+    {
+      "File": "src/FDull/SafetyPolicy.fs",
+      "Owner": "FDull.SafetyPolicy.suppressedWarning",
+      "Kind": "member",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | M:System.String.Substring(System.Int32,System.Int32)",
+      "Reason": "Cuts the number out of a source line that already starts with the exact `#nowarn \"` prefix and ends with its quote; the length check keeps both arguments in range, and any other spelling names no warning."
+    },
+    {
+      "File": "src/FDull/SafetyPolicy.fs",
+      "Owner": "FDull.SafetyPolicy.warningNumber",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Collections.SeqModule.ForAll``1(Microsoft.FSharp.Core.FSharpFunc{``0,System.Boolean},System.Collections.Generic.IEnumerable{``0})",
+      "Reason": "Accepts a warning number only as one to five ASCII digits with no leading zero, as knownDiagnostic checks rule identifiers. It reads the string and keeps no state."
+    },
+    {
+      "File": "src/FDull/SafetyPolicy.fs",
+      "Owner": "FDull.SafetyPolicy.warningNumber",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.Char.IsAsciiDigit(System.Char)",
+      "Reason": "Accepts a warning number only as one to five ASCII digits with no leading zero, as knownDiagnostic checks rule identifiers. It reads the string and keeps no state."
+    },
+    {
+      "File": "src/FDull/SafetyPolicy.fs",
+      "Owner": "FDull.SafetyPolicy.warningNumber",
+      "Kind": "type",
+      "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Collections.Generic.IEnumerable`1",
+      "Reason": "Accepts a warning number only as one to five ASCII digits with no leading zero, as knownDiagnostic checks rule identifiers. It reads the string and keeps no state."
+    },
+    {
       "File": "tests/FDull.Tests/SafetyTests.fs",
       "Owner": "FDull.Tests.SafetyTests.``task awaiter compatibility preserves authored capture warnings``",
       "Kind": "member",
@@ -24702,6 +24772,118 @@
       "Kind": "type",
       "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyReport",
       "Reason": "Isolated non-shipping regression writes a generated nested-record fixture to an owned temporary directory, analyzes it with the workspace engine and deletes it; per-node index re-walks exceeded the work budget for this fixture, so it must complete without BUILD003."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022#nowarn 57\\u0022\",\"string:\\u0022\\u0022\"]",
+      "Reason": "Exact xUnit directive fixture arguments: each literal is compiled as test source to show which #nowarn spellings name their warning. Literal contents confer no permission on the compiled source."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022#nowarn \\\\u0022057\\\\u0022\\u0022\",\"string:\\u0022\\u0022\"]",
+      "Reason": "Exact xUnit directive fixture arguments: each literal is compiled as test source to show which #nowarn spellings name their warning. Literal contents confer no permission on the compiled source."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022#nowarn \\\\u002225\\\\u0022\\u0022\",\"string:\\u002225\\u0022\"]",
+      "Reason": "Exact xUnit directive fixture arguments: each literal is compiled as test source to show which #nowarn spellings name their warning. Literal contents confer no permission on the compiled source."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022#nowarn \\\\u00223579\\\\u0022\\u0022\",\"string:\\u00223579\\u0022\"]",
+      "Reason": "Exact xUnit directive fixture arguments: each literal is compiled as test source to show which #nowarn spellings name their warning. Literal contents confer no permission on the compiled source."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022#nowarn \\\\u002257\\\\u0022 // reason\\u0022\",\"string:\\u0022\\u0022\"]",
+      "Reason": "Exact xUnit directive fixture arguments: each literal is compiled as test source to show which #nowarn spellings name their warning. Literal contents confer no permission on the compiled source."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022#nowarn \\\\u002257\\\\u0022 \\\\u00221104\\\\u0022\\u0022\",\"string:\\u0022\\u0022\"]",
+      "Reason": "Exact xUnit directive fixture arguments: each literal is compiled as test source to show which #nowarn spellings name their warning. Literal contents confer no permission on the compiled source."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022#nowarn \\\\u002257\\\\u0022\\u0022\",\"string:\\u002257\\u0022\"]",
+      "Reason": "Exact xUnit directive fixture arguments: each literal is compiled as test source to show which #nowarn spellings name their warning. Literal contents confer no permission on the compiled source."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022#nowarn \\\\u0022FS0057\\\\u0022\\u0022\",\"string:\\u0022\\u0022\"]",
+      "Reason": "Exact xUnit directive fixture arguments: each literal is compiled as test source to show which #nowarn spellings name their warning. Literal contents confer no permission on the compiled source."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.InlineDataAttribute |  | [\"string:\\u0022#warnon \\\\u002257\\\\u0022\\u0022\",\"string:\\u0022\\u0022\"]",
+      "Reason": "Exact xUnit directive fixture arguments: each literal is compiled as test source to show which #nowarn spellings name their warning. Literal contents confer no permission on the compiled source."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.TheoryAttribute |  | unit",
+      "Reason": "Non-shipping syntax regression: the fixed-policy engine refuses every directive spelling with BUILD001 and names the warning only for an exact #nowarn line."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal(System.String,System.String)",
+      "Reason": "Non-shipping syntax regression: the fixed-policy engine refuses every directive spelling with BUILD001 and names the warning only for an exact #nowarn line."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(``0,``0)",
+      "Reason": "Non-shipping syntax regression: the fixed-policy engine refuses every directive spelling with BUILD001 and names the warning only for an exact #nowarn line."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Single``1(System.Collections.Generic.IEnumerable{``0})",
+      "Reason": "Non-shipping syntax regression: the fixed-policy engine refuses every directive spelling with BUILD001 and names the warning only for an exact #nowarn line."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.True(System.Boolean,System.String)",
+      "Reason": "Non-shipping syntax regression: the fixed-policy engine refuses every directive spelling with BUILD001 and names the warning only for an exact #nowarn line."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyDiagnostic",
+      "Reason": "Non-shipping syntax regression: the fixed-policy engine refuses every directive spelling with BUILD001 and names the warning only for an exact #nowarn line."
+    },
+    {
+      "File": "tests/FDull.Tests/SafetyTests.fs",
+      "Owner": "FDull.Tests.SafetyTests.``only an exact nowarn line names its warning and no directive passes without a policy``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyReport",
+      "Reason": "Non-shipping syntax regression: the fixed-policy engine refuses every directive spelling with BUILD001 and names the warning only for an exact #nowarn line."
     },
     {
       "File": "tests/FDull.Tests/ProjectTests.fs",
@@ -34936,6 +35118,181 @@
       "Kind": "type",
       "Identity": "netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51 | System.Object",
       "Reason": "Reviewed non-shipping CLI regression: an isolated three-project consumer with a violating project proves lint and review give identical JSON and exit codes with and without --reuse-workers when one worker serves all three projects, that a run with several jobs completes, and that a repeated or valued option and verify with the option are usage errors."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "attribute",
+      "Identity": "xunit.core, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | Xunit.FactAttribute |  | unit",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.Project.initialize(System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.SafetyPolicy.fileDigest(System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.Transport.Codec.encode``1(``0)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.Workspace.check(System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.Workspace.review(System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | M:FDull.WorkspaceReview.format(FDull.WorkspaceReviewReport)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "FSharp.Core, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:Microsoft.FSharp.Core.StringModule.Concat(System.String,System.Collections.Generic.IEnumerable{System.String})",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.File.WriteAllText(System.String,System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.Path.Combine(System.String,System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | M:System.IO.Path.GetRelativePath(System.String,System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Contains(System.String,System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal(System.String,System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IAsyncEnumerable{``0})",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Equal``1(``0,``0)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.False(System.Boolean)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.Single``1(System.Collections.Generic.IEnumerable{``0})",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "member",
+      "Identity": "xunit.assert, Version=2.9.3.0, Culture=neutral, PublicKeyToken=8d05b1bb7a6fdb6c | M:Xunit.Assert.True(System.Boolean,System.String)",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.SafetyDiagnostic",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.WorkspaceCapability",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.WorkspacePolicyDocument",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.WorkspaceReport",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.WorkspaceReviewItem",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.WorkspaceReviewReport",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
+    },
+    {
+      "File": "tests/FDull.Tests/ProjectTests.fs",
+      "Owner": "FDull.Tests.ProjectTests.``a warning entry grants one nowarn directive in one file``",
+      "Kind": "type",
+      "Identity": "FDull, Version=0.3.0.0, Culture=neutral, PublicKeyToken=null | FDull.WorkspaceSource",
+      "Reason": "Non-shipping warning-grant regression in a temporary consumer workspace: builds a two-file project, writes its sources and policy, and asserts that review reports an ungranted #nowarn as a warning item, that the entry grants that warning in that file alone, that a preset-required warning stays refused, and that an entry without its directive fails as unused."
     },
     {
       "File": "tests/FDull.Tests/SafetyWorkerTests.fs",

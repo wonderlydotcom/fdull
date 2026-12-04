@@ -282,7 +282,7 @@ Statically safe upcasts to approved typed abstractions are allowed. No general r
 | `ARCH002` | Unapproved dependencies, versions, runtime assets, native libraries, source packages, or API capabilities | All projects | G/P |
 | `ARCH003` | Unapproved projects/languages/scripts/processes/sidecars, source generators, type providers, or executable build extensions | Repository/build/deployment | G/P |
 | `ARCH004` | Shipping code depending on tests/tooling or test/generated/profile declarations that self-authorize exemptions | All projects | G/P |
-| `BUILD001` | Source suppression directives/comments/attributes and diagnostic-path spoofing | All checked source | S/T |
+| `BUILD001` | Source suppression directives/comments/attributes and diagnostic-path spoofing, apart from a `#nowarn` line that the protected policy grants for one warning in one file | All checked source | S/T/P |
 | `BUILD002` | Compiler/build policy drift, warning downgrades, skipped checks, changed tool/policy identity | Approved builds | G/P |
 | `BUILD003` | Missing/partial analysis, unknown rule/profile/symbol classification, malformed inputs, checker crash/timeout | Guard execution | G/T/P |
 | `BUILD004` | Mismatch between analyzed inputs and the actual compiled/deployed inputs | CI/build/deployment | G/M |
@@ -1583,6 +1583,8 @@ F# supports warning directives, and newer compiler versions support scoped warni
 
 Disallow disabling warnings via `.fsproj`, command-line response files, `OtherFlags`, environment/configuration changes, analyzer options, or generated imports. `#warnon` does not make a neighboring forbidden `#nowarn` acceptable.
 
+Sound code can still need one warning off in one file, such as FS0057 where a wrapper calls a library API marked experimental. The protected policy may grant exactly that: an entry that names one file and one warning number, with a reason, admits the line `#nowarn "<number>"` in that file. Each warning needs its own entry and its own line. With language version 10.0 the directive applies from its line to the end of its file and reaches no other file. The guard keeps every other directive and spelling a `BUILD001` failure, and refuses an entry for a warning that carries its own rule: each warning in the compiler baseline's opt-in list, `FS0025`, and the nullness warnings that null checking reports. An entry whose directive is gone fails as unused, like any other stale exception.
+
 For version 1, prohibit application-authored conditional compilation and line directives unless the protected policy explicitly requires them. Any approved conditional source must be checked in every supported configuration/symbol set. A default Debug analysis cannot certify a different Release branch.
 
 ---
@@ -2007,6 +2009,9 @@ Include a test that the rule registry and catalog coverage manifest have exactly
 | Fixture | Expected outcome |
 |---|---|
 | `#nowarn`, scoped suppression, lint-disable comments, suppression attributes | `BUILD001` failure. |
+| `#nowarn "57"` with a policy entry granting warning 57 in that file | Pass in that file; the warning is still reported in every other file. |
+| Policy entry granting an opt-in baseline warning, `FS0025` or a nullness warning | `BUILD005` failure. |
+| Policy entry granting a warning whose directive is gone | Unused-exception failure. |
 | Strings/comments explaining forbidden operators | Pass. |
 | `#line` remaps a violation into a trusted-looking path | Rejected or attributed to the physical source, never trusted by logical path. |
 | Application adds an `Interop`, `Generated`, or `Trusted` folder/profile property | No permission gained; unapproved project/profile failure where applicable. |

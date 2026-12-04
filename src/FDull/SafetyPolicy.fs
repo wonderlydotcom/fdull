@@ -92,6 +92,40 @@ module SafetyPolicy =
           "--checked+"
           "--nocopyfsharpcore" ]
 
+    /// Warnings no policy entry can suppress in a source file: each warning the preset's `--warnon`
+    /// turns on, FS0025, which must stay an error, and the nullness warnings of `--checknulls+`.
+    let requiredWarnings =
+        compilerFlags
+        |> List.filter (fun flag -> flag.StartsWith("--warnon:", StringComparison.Ordinal))
+        |> List.collect (fun flag -> flag.Substring(9).Split(',') |> Array.toList)
+        |> List.append [ "25"; "3261"; "3262"; "3263"; "3264"; "3265" ]
+        |> Set.ofList
+
+    let private warningNumber (text: string) =
+        text.Length >= 1
+        && text.Length <= 5
+        && not (text.StartsWith("0", StringComparison.Ordinal))
+        && text |> Seq.forall Char.IsAsciiDigit
+
+    /// The warning a source line suppresses when the whole line is `#nowarn "<number>"`, with one warning
+    /// number of one to five digits and no leading zero. Every other spelling names no warning.
+    let suppressedWarning (line: string) =
+        let prefix = "#nowarn \""
+
+        if
+            line.Length > prefix.Length + 1
+            && line.StartsWith(prefix, StringComparison.Ordinal)
+            && line.EndsWith("\"", StringComparison.Ordinal)
+        then
+            let number = line.Substring(prefix.Length, line.Length - prefix.Length - 1)
+            if warningNumber number then Some number else None
+        else
+            None
+
+    /// Whether a policy entry with Kind=warning can grant `#nowarn "<number>"` in one file.
+    let grantableWarning number =
+        warningNumber number && not (Set.contains number requiredWarnings)
+
     let digest (bytes: byte array) =
         "sha256:" + Convert.ToHexStringLower(SHA256.HashData bytes)
 

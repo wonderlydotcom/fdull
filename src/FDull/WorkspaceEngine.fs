@@ -106,8 +106,11 @@ module WorkspaceProtocol =
                              "attribute"
                              "constructor"
                              "data"
-                             "data-assembly" ]
+                             "data-assembly"
+                             "warning" ]
                    )
+                   || (item.Kind = "warning"
+                       && (item.Owner <> "<file>" || not (SafetyPolicy.grantableWarning item.Identity)))
                    || (List.contains item.Kind [ "data"; "data-assembly" ]
                        && (item.Owner
                            <> Path.GetRelativePath(request.Root, request.Project).Replace('\\', '/')
