@@ -63,7 +63,7 @@
       "File": "src/FDull/RepositoryPlan.fs",
       "Project": "src/FDull/FDull.fsproj",
       "Profile": "GUARD_TOOLING",
-      "Digest": "sha256:f803014db95054cf4059816dc9020d7bd07b06afb990050966b759c0006ea313"
+      "Digest": "sha256:e023eefc023593a6afa86e2e4fb634fabc36169b99977cac898017f7a0e18074"
     },
     {
       "File": "tests/FDull.Tests/RepositoryTests.fs",
@@ -2876,6 +2876,20 @@
       "Kind": "type",
       "Identity": "System.Runtime, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a | System.Diagnostics.Stopwatch",
       "Reason": "Runs only fixed read-only Git commands without a shell, with split arguments, redirected bounded streams, a fifteen-second deadline, a caller-selected output bound and process-tree kill on failure."
+    },
+    {
+      "File": "src/FDull/RepositoryPlan.fs",
+      "Owner": "FDull.RepositoryPlan.git",
+      "Kind": "rule",
+      "Identity": "ERR001 | ",
+      "Reason": "Reads the Git child's working set while polling; a child that exits between the HasExited check and the memory query counts as exited, and its exit code still decides success."
+    },
+    {
+      "File": "src/FDull/RepositoryPlan.fs",
+      "Owner": "FDull.RepositoryPlan.git",
+      "Kind": "rule",
+      "Identity": "CAST005 | ",
+      "Reason": "Reads the Git child's working set while polling; a child that exits between the HasExited check and the memory query counts as exited, and its exit code still decides success."
     },
     {
       "File": "src/FDull/RepositoryPlan.fs",
