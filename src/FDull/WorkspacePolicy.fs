@@ -33,6 +33,8 @@ type WorkspaceScopeDocument =
       External: WorkspaceExternal list
       ExcludedProjects: WorkspaceProjectExclusion list option }
 
+/// One reviewed exception. Kind=warning grants the source line `#nowarn "<Identity>"` in File, for a
+/// warning the compiler preset does not require; its Owner is `<file>`.
 type WorkspaceCapability =
     { File: string
       Owner: string
@@ -436,7 +438,9 @@ module internal WorkspacePolicy =
                 false
 
     let reviewResolution profile (rule: string) kind =
-        if
+        if kind = "warning" then
+            "contract-review"
+        elif
             rule.StartsWith("BUILD", StringComparison.Ordinal)
             || rule.StartsWith("ARCH", StringComparison.Ordinal)
         then
@@ -481,6 +485,10 @@ module internal WorkspacePolicy =
                 "Review a Capabilities entry with Kind=rule, "
                 + scope
                 + ". This is an exception for the displayed rule and symbol/path; it does not approve unrelated APIs or findings."
+            | "warning" ->
+                "Review a Capabilities entry with Kind=warning, "
+                + scope
+                + ". It grants this #nowarn directive in this file alone; every other directive, warning and rule stays checked."
             | _ ->
                 "Review a Capabilities entry with Kind=member, "
                 + scope
@@ -512,6 +520,8 @@ module internal WorkspacePolicy =
                         "This resolved API is outside the approved catalog; "
                         + profile
                         + " allows explicit API contract review. "
+                    elif kind = "warning" then
+                        "The compiler preset does not require this warning, so a policy can grant its suppression in this file. "
                     else
                         profile + " allows exact " + kind + " contract review for this finding. "
 
@@ -1029,7 +1039,9 @@ module internal WorkspacePolicy =
                 || String.IsNullOrWhiteSpace entry.Owner
                 || String.IsNullOrWhiteSpace entry.Identity
                 || String.IsNullOrWhiteSpace entry.Reason
-                || not (List.contains entry.Kind [ "member"; "type"; "rule"; "capture"; "profile"; "attribute" ])
+                || not (
+                    List.contains entry.Kind [ "member"; "type"; "rule"; "capture"; "profile"; "attribute"; "warning" ]
+                )
             then
                 invalidOp "BUILD005: Invalid workspace capability.")
 
@@ -1283,11 +1295,26 @@ module internal WorkspacePolicy =
 
         for entry in document.Capabilities do
             if
+                entry.Kind = "warning"
+                && Set.contains entry.Identity SafetyPolicy.requiredWarnings
+            then
+                invalidOp (
+                    "BUILD005: The compiler preset requires warning "
+                    + entry.Identity
+                    + "; no policy can suppress it: "
+                    + entry.File
+                )
+
+            if
                 not (Set.contains entry.File (Set.ofList keys))
                 || String.IsNullOrWhiteSpace entry.Owner
                 || String.IsNullOrWhiteSpace entry.Identity
                 || String.IsNullOrWhiteSpace entry.Reason
-                || not (List.contains entry.Kind [ "member"; "type"; "rule"; "capture"; "profile"; "attribute" ])
+                || not (
+                    List.contains entry.Kind [ "member"; "type"; "rule"; "capture"; "profile"; "attribute"; "warning" ]
+                )
+                || (entry.Kind = "warning"
+                    && (entry.Owner <> "<file>" || not (SafetyPolicy.grantableWarning entry.Identity)))
                 || (entry.Kind = "profile" && not (Set.contains entry.Identity profiles))
                 || (entry.Kind = "capture" && not (validCaptureIdentity entry.Identity))
                 || (List.contains entry.Kind [ "rule"; "capture" ]
@@ -2173,6 +2200,9 @@ module internal WorkspacePolicy =
                         match contract with
                         | Some(CaptureContract(sourcePath, payloadPath)) ->
                             allowed "capture" (captureIdentity rule (sourcePath, payloadPath)) r
+                        // The syntax check names the warning of an exact `#nowarn "<number>"` line.
+                        | None when rule = "BUILD001" && SafetyPolicy.grantableWarning symbol ->
+                            allowedIn "<file>" "warning" symbol r
                         | _ -> allowed "rule" (rule + " | " + symbol) r
               Capture = captureIdentityFor
               Member = memberAllowed
@@ -2221,6 +2251,8 @@ module internal WorkspacePolicy =
                     match attributeIdentity attribute entity with
                     | Some identity -> "attribute", identity
                     | None -> "source", diagnostic.Symbol
+                | None when diagnostic.Rule = "BUILD001" && SafetyPolicy.grantableWarning diagnostic.Symbol ->
+                    "warning", diagnostic.Symbol
                 | None -> "rule", diagnostic.Rule + " | " + diagnostic.Symbol
 
             { Diagnostic = diagnostic
@@ -2230,6 +2262,7 @@ module internal WorkspacePolicy =
                     attribute.Target |> Option.exists (fun target -> target.idText = "assembly")
                     ->
                     "<assembly>"
+                | _ when kind = "warning" -> "<file>"
                 | _ -> scope
               Kind = kind
               Identity = identity

@@ -1894,6 +1894,119 @@ module ProjectTests =
             ))
 
     [<Fact>]
+    let ``a warning entry grants one nowarn directive in one file`` () =
+        withDirectory (fun root ->
+            restoreConsumer root None (increment "App")
+            let app = Path.Combine(root, "App.fs")
+            let other = Path.Combine(root, "Other.fs")
+            File.WriteAllText(other, increment "Other")
+
+            File.WriteAllText(
+                Path.Combine(root, "App.fsproj"),
+                "<Project Sdk=\"Microsoft.NET.Sdk\"><ItemGroup><Compile Include=\"App.fs\"/><Compile Include=\"Other.fs\"/></ItemGroup></Project>"
+            )
+
+            run
+                root
+                [ "build"
+                  "App.fsproj"
+                  "-c"
+                  "Release"
+                  "--no-restore"
+                  "-m:1"
+                  "--disable-build-servers" ]
+
+            Project.initialize root |> ignore
+
+            let save capabilities =
+                let current = read root
+
+                File.WriteAllText(
+                    Path.Combine(root, "fdull.json"),
+                    Codec.encode
+                        { current with
+                            Sources =
+                                current.Sources
+                                |> List.map (fun source ->
+                                    { source with
+                                        Digest = SafetyPolicy.fileDigest (Path.Combine(root, source.File)) })
+                            Capabilities = capabilities }
+                )
+
+            let findings (report: WorkspaceReport) =
+                report.Projects
+                |> List.collect _.Report.Diagnostics
+                |> List.map (fun diagnostic ->
+                    Path.GetRelativePath(root, diagnostic.File), diagnostic.Rule, diagnostic.Symbol)
+
+            // FS1104 reports a name the compiler reserves; the compiler preset does not require it.
+            let reserved = "module App\n#nowarn \"1104\"\nlet ``lost@name`` = 1\n"
+            File.WriteAllText(app, reserved)
+            let review = Workspace.review root
+            Assert.True(review.AnalysisComplete, WorkspaceReview.format review)
+            let item = Assert.Single review.Items
+            Assert.Equal("App.fs", item.File)
+            Assert.Equal("<file>", item.Owner)
+            Assert.Equal("warning", item.Kind)
+            Assert.Equal("1104", item.Identity)
+            Assert.Equal("contract-review", item.Resolution)
+            Assert.Equal("BUILD001", (Assert.Single item.Evidence).Rule)
+            Assert.Contains("Kind=warning", Assert.Single item.Guidance)
+
+            let grant = approval "App.fs" "<file>" "warning" "1104"
+            save [ grant ]
+            let granted = Workspace.check root
+            Assert.True(granted.Complete && granted.ExitCode = 0, String.concat "\n" granted.Errors)
+
+            // The entry covers its own warning: another directive in the same file stays refused.
+            File.WriteAllText(app, reserved + "#nowarn \"57\"\n")
+            save [ grant ]
+            let sameFile = Workspace.check root
+            Assert.True(sameFile.Complete, String.concat "\n" sameFile.Errors)
+            Assert.Equal(1, sameFile.ExitCode)
+            Assert.Equal<(string * string * string) list>([ "App.fs", "BUILD001", "57" ], findings sameFile)
+
+            // The entry covers its own file: the compiler still reports the warning in another file, and
+            // that compiler error leaves the analysis partial (BUILD003).
+            File.WriteAllText(app, reserved)
+            File.WriteAllText(other, "module Other\nlet ``other@name`` = 1\n")
+            save [ grant ]
+            let otherFile = Workspace.check root
+            Assert.False(otherFile.Complete)
+            Assert.Equal(3, otherFile.ExitCode)
+
+            Assert.Equal<(string * string) list>(
+                [ "App.fsproj", "BUILD003"; "Other.fs", "FS1104" ],
+                findings otherFile |> List.map (fun (file, rule, _) -> file, rule)
+            )
+
+            // A warning the compiler preset requires stays a blocker that no entry kind resolves.
+            File.WriteAllText(app, reserved + "#nowarn \"3579\"\n")
+            File.WriteAllText(other, increment "Other")
+            let required = Workspace.review root
+            Assert.True(required.AnalysisComplete, WorkspaceReview.format required)
+
+            let blocker =
+                required.Items
+                |> List.filter (fun item -> item.Evidence |> List.exists (fun evidence -> evidence.Symbol = "3579"))
+                |> Assert.Single
+
+            Assert.Equal("rule", blocker.Kind)
+            Assert.Equal("analysis-blocked", blocker.Resolution)
+
+            // An entry whose directive is gone is unused.
+            File.WriteAllText(app, increment "App")
+            save [ grant ]
+            let unused = Workspace.check root
+            Assert.False(unused.Complete)
+            Assert.Equal(3, unused.ExitCode)
+
+            Assert.Equal<string list>(
+                [ "BUILD005: Unused protected capability: App.fs | <file> | warning | 1104" ],
+                unused.Errors
+            ))
+
+    [<Fact>]
     let ``advisory review groups actual findings and preserves stale source rejection`` () =
         withDirectory (fun root ->
             prepare root

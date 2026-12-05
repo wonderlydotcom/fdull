@@ -61,7 +61,8 @@ module WorkspaceReview =
                                  "attribute"
                                  "constructor"
                                  "source"
-                                 "data" ]
+                                 "data"
+                                 "warning" ]
                        )
                        || finding.Resolution
                           <> WorkspacePolicy.reviewResolution
@@ -78,6 +79,11 @@ module WorkspaceReview =
                                        StringComparison.Ordinal
                                    )
                                )))
+                       || (finding.Kind = "warning"
+                           && (finding.Diagnostic.Rule <> "BUILD001"
+                               || finding.Owner <> "<file>"
+                               || finding.Identity <> finding.Diagnostic.Symbol
+                               || not (SafetyPolicy.grantableWarning finding.Identity)))
                        || (finding.Kind = "constructor" && finding.Diagnostic.Rule <> "MODEL003")
                        || (finding.Kind = "data" && finding.Diagnostic.Rule <> "MODEL001")
                        || (finding.Kind = "attribute"

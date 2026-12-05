@@ -186,11 +186,29 @@ module internal SafetySyntax =
                         value.StartsWith("#", StringComparison.Ordinal)
                         && token.ColorClass <> FSharpTokenColorKind.String
                     then
-                        error
-                            "BUILD001"
-                            r
-                            "Authored compiler directives are prohibited."
-                            "Use the platform's fixed compilation policy."
+                        // Only a line that is exactly `#nowarn "<number>"` names its warning, so a policy
+                        // entry can grant it. Every other directive and spelling stays refused.
+                        match SafetyPolicy.suppressedWarning line with
+                        | Some number when Set.contains number SafetyPolicy.requiredWarnings ->
+                            emit
+                                "BUILD001"
+                                r
+                                number
+                                "The compiler preset requires this warning; no policy can suppress it."
+                                "Remove the directive and change the source the warning reports."
+                        | Some number ->
+                            emit
+                                "BUILD001"
+                                r
+                                number
+                                "A #nowarn directive needs a reviewed warning grant."
+                                "Add a Capabilities entry with Kind=warning for this file and warning, or remove the directive."
+                        | None ->
+                            error
+                                "BUILD001"
+                                r
+                                "Authored compiler directives are prohibited."
+                                "Use the platform's fixed compilation policy."
                     elif value = "<|" || value = "<||" || value = "<|||" then
                         error
                             "STYLE001"

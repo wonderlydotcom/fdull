@@ -245,9 +245,11 @@ module SafetyRules =
           rule
               "BUILD001"
               "Suppression and path spoofing"
-              [ syntax ]
+              [ syntax; workspace ]
               true
-              [ "SafetyTests.valid FSharp violations have canonical diagnostics and physical locations" ]
+              [ "SafetyTests.valid FSharp violations have canonical diagnostics and physical locations"
+                "SafetyTests.only an exact nowarn line names its warning and no directive passes without a policy"
+                "ProjectTests.a warning entry grants one nowarn directive in one file" ]
               applicationMatrix
           rule
               "BUILD002"
@@ -308,6 +310,7 @@ module SafetyRules =
               false
               [ "WorkspaceTests.policy and inventory drift cannot certify a workspace"
                 "WorkspaceTests.permissions bind exact owners and cannot survive as unused entries"
+                "ProjectTests.a warning entry grants one nowarn directive in one file"
                 "ProjectTests.advisory review groups actual findings and preserves stale source rejection"
                 "ProjectTests.advisory review reports blockers and never infers unused contracts from partial analysis"
                 "ProjectTests.excluded project declarations and policy entries remain exact"
