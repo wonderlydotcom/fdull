@@ -1958,17 +1958,26 @@ module ProjectTests =
             let granted = Workspace.check root
             Assert.True(granted.Complete && granted.ExitCode = 0, String.concat "\n" granted.Errors)
 
-            // The entry covers its own file and warning alone.
+            // The entry covers its own warning: another directive in the same file stays refused.
             File.WriteAllText(app, reserved + "#nowarn \"57\"\n")
+            save [ grant ]
+            let sameFile = Workspace.check root
+            Assert.True(sameFile.Complete, String.concat "\n" sameFile.Errors)
+            Assert.Equal(1, sameFile.ExitCode)
+            Assert.Equal<(string * string * string) list>([ "App.fs", "BUILD001", "57" ], findings sameFile)
+
+            // The entry covers its own file: the compiler still reports the warning in another file, and
+            // that compiler error leaves the analysis partial (BUILD003).
+            File.WriteAllText(app, reserved)
             File.WriteAllText(other, "module Other\nlet ``other@name`` = 1\n")
             save [ grant ]
-            let scoped = Workspace.check root
-            Assert.True(scoped.Complete, String.concat "\n" scoped.Errors)
-            Assert.Equal(1, scoped.ExitCode)
+            let otherFile = Workspace.check root
+            Assert.False(otherFile.Complete)
+            Assert.Equal(3, otherFile.ExitCode)
 
-            Assert.Equal<(string * string * string) list>(
-                [ "App.fs", "BUILD001", "57"; "Other.fs", "FS1104", "" ],
-                findings scoped
+            Assert.Equal<(string * string) list>(
+                [ "App.fsproj", "BUILD003"; "Other.fs", "FS1104" ],
+                findings otherFile |> List.map (fun (file, rule, _) -> file, rule)
             )
 
             // A warning the compiler preset requires stays a blocker that no entry kind resolves.

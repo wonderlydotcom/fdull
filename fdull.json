@@ -267,7 +267,7 @@
       "File": "tests/FDull.Tests/ProjectTests.fs",
       "Project": "tests/FDull.Tests/FDull.Tests.fsproj",
       "Profile": "TEST",
-      "Digest": "sha256:b04dabda72457d9f4c01d9028200c7d28ab94b6d506c60e00e0f881b8e0bec96"
+      "Digest": "sha256:0d2e554a41532021377324a5868f6a0404219126956cfeb6b4977cdcd805ecd6"
     },
     {
       "File": "tests/FDull.Tests/CheckTests.fs",
